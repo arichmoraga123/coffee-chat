@@ -11,12 +11,13 @@ import { meadowDental } from "./meadow-dental";
 import { atlasPackaging } from "./atlas-packaging";
 import { cobaltHealth } from "./cobalt-health";
 import { loomworks } from "./loomworks";
+import { pier8Logistics } from "./pier8-logistics";
 
 /**
  * Case catalog. Only cases listed here are playable; each must have an answer key in keys/index.ts and pass
  * scripts/validate-lab-cases.ts. Unfinished cases are never added here.
  */
-export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail, forgeline, harborpoint, meadowDental, atlasPackaging, cobaltHealth, loomworks];
+export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail, forgeline, harborpoint, meadowDental, atlasPackaging, cobaltHealth, loomworks, pier8Logistics];
 
 export function getCase(id: string): LabCase | undefined {
   return CASES.find((c) => c.id === id);

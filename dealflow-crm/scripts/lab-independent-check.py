@@ -416,3 +416,42 @@ print("loom downside pari", loom(576, 60, 1, False, False, 150)[0] / 60, "senior
 print("loom plan 70/400/1x part senior @400", loom(400, 70, 1, True, True, 400)[0] / 70, "@300", loom(400, 70, 1, True, True, 300)[0] / 70,
       "common/share @400", loom(400, 70, 1, True, True, 400)[1]["common"] / 36)
 print("loom 1.5x np 70/480 @300", loom(480, 70, 1.5, False, True, 300)[0] / 70, "@820", loom(480, 70, 1.5, False, True, 820)[0], "@830", loom(480, 70, 1.5, False, True, 830)[0])
+
+# ---------- Pier 8 Logistics (industrial, Year 2 rollover) ----------
+# Annual. Building A (200k SF @ $7.00, market $9.50) rolls at the start of Year 2: downtime months vacant, then
+# free months, TI $/SF and 4% LC on first-year rent paid in Year 2. B and C stay in place with 3% bumps.
+# 2% general vacancy on occupied rent; $0.30M unrecovered opex +3%; $0.09M reserve; exit on Year 6 NOI.
+def pier8(price, ltv, down, free=2.0, ti=4.0, g=0.03, exit_cap=0.0575, rate=0.0575):
+    loan = ltv * price
+    pay = loan * rate / (1 - (1 + rate) ** -30)
+    noi, cap, bal, ds_list = [], [], loan, []
+    for t in range(1, 7):
+        inplace_bc = (0.15 * 8.0 + 0.1 * 8.5) * 1.03 ** (t - 1)
+        mk = 0.2 * 9.5 * (1 + g) ** (t - 1)
+        if t == 1:
+            a, lost, conc = 0.2 * 7.0, 0.0, 0.0
+        else:
+            a = mk
+            lost = mk * min(12, down) / 12 if t == 2 else 0.0
+            conc = mk * min(12 - min(12, down), free) / 12 if t == 2 else 0.0
+        gpr = inplace_bc + a
+        vac = 0.02 * (gpr - lost)
+        n_ = gpr - lost - vac - conc - 0.3 * 1.03 ** (t - 1)
+        noi.append(n_)
+        if t <= 5:
+            c = 0.09 + ((ti * 0.2 + 0.04 * mk) if t == 2 else 0.0)
+            cap.append(c)
+            interest = rate * bal
+            ds = interest if t <= 3 else pay
+            bal -= ds - interest
+            ds_list.append(ds)
+    sale = noi[5] / exit_cap * (1 - 0.015) - bal
+    eq0 = price * 1.015 + loan * 0.01 - loan
+    flows = [-eq0] + [noi[k] - cap[k] - ds_list[k] for k in range(5)]
+    flows[-1] += sale
+    return irr(flows), min(noi[k] / ds_list[k] for k in range(5))
+
+print("pier8 base (6 mo)", pier8(58, 0.6, 6), "seller (0)", pier8(58, 0.6, 0))
+print("pier8 downside", pier8(58, 0.6, 9, g=0.01, exit_cap=0.0675))
+print("pier8 event", pier8(58, 0.6, 12, ti=6), "at $54M / 45%", pier8(54, 0.45, 12, ti=6))
+print("pier8 lost Y2", 0.2 * 9.785 * 8 / 12, "mtm", 0.2 * 2.5)
