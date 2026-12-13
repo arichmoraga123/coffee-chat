@@ -275,3 +275,38 @@ print("harbor requested (14)", harbor(80, 14, 0.02, 0.5, 0.01, 0.01))
 print("harbor downside requested", harbor(80, 12, -0.04, 0.5, 0.01, 0.01))
 print("harbor event requested", harbor(80, 12.5, -0.02, 0.5, 0.01, 0.01))
 print("harbor event $70M, 25% toggle, 100% sweep", harbor(70, 12.5, -0.02, 0.25, 0.01, 0.01, sweep=1.0))
+
+# ---------- Meadow Dental (roll-up LBO) ----------
+# $120M term loan at 9% cash (SOFR 4% + 5%), 98% proceeds, 1% amortization of original face, 50% sweep above $3M
+# minimum cash; taxes 25% of (EBITDA - $3M D&A - interest); capex $3M; working capital $0.5M; add-on bought at the
+# start of its year, 60% debt and 40% equity from all holders pro rata; exit 1% costs; 5% management options.
+def meadow(price, e1, g, exit_mult, addon_year=1, addon_e=8.0, addon_mult=7.0, face=120.0, roll=20.0):
+    proceeds = face * 0.98
+    eq0 = price + 6 + 3 - proceeds
+    own = (eq0 - roll) / eq0
+    flows = [-(eq0 - roll)]
+    P, orig, C = face, face, 3.0
+    for k in range(5):
+        t = k + 1
+        if t == addon_year:
+            px = addon_e * addon_mult
+            P += 0.6 * px; orig += 0.6 * px
+            flows[k] -= 0.4 * px * own
+        e = e1 * (1 + g) ** k + (addon_e * (1 + g) ** (t - addon_year) if addon_year and t >= addon_year else 0.0)
+        interest = 0.09 * P
+        tax = 0.25 * max(0.0, e - 3 - interest)
+        fcf = e - interest - tax - 3 - 0.5
+        amort = 0.01 * orig
+        pre = C + fcf - amort
+        sw = min(0.5 * max(0.0, min(fcf - amort, pre - 3)), P - amort)
+        C = pre - sw
+        P = P - amort - sw
+        flows.append(0.0)
+    eq_exit = exit_mult * e * 0.99 - (P - C)
+    flows[-1] += eq_exit * 0.95 * own
+    return irr(flows)
+
+print("meadow entry multiple on documented", 276 / 22.5, "acquired share of 2025 growth", 3.4)
+print("meadow base (22.5)", meadow(276, 22.5, 0.04, 11.5), "seller (24)", meadow(276, 24, 0.04, 11.5))
+print("meadow downside", meadow(276, 22.5, 0.025, 10, addon_year=0))
+print("meadow event (add-on Y3 at 8x)", meadow(276, 22.5, 0.04, 11.5, addon_year=3, addon_mult=8), "at $225M", meadow(225, 22.5, 0.04, 11.5, addon_year=3, addon_mult=8))

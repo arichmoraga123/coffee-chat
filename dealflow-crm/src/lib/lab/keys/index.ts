@@ -8,5 +8,6 @@ import { cedarFundIVKey } from "./cedar-fund-iv";
 import { northstarRetailKey } from "./northstar-retail";
 import { forgelineKey } from "./forgeline";
 import { harborpointKey } from "./harborpoint";
+import { meadowDentalKey } from "./meadow-dental";
 
-export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey].map((k) => [k.caseId, k]));
+export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey, meadowDentalKey].map((k) => [k.caseId, k]));
