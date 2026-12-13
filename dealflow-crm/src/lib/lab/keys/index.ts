@@ -6,5 +6,6 @@ import { patchbayKey } from "./patchbay";
 import { lindenCourtKey } from "./linden-court";
 import { cedarFundIVKey } from "./cedar-fund-iv";
 import { northstarRetailKey } from "./northstar-retail";
+import { forgelineKey } from "./forgeline";
 
-export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey].map((k) => [k.caseId, k]));
+export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey].map((k) => [k.caseId, k]));

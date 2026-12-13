@@ -5,12 +5,13 @@ import { patchbay } from "./patchbay";
 import { lindenCourt } from "./linden-court";
 import { cedarFundIV } from "./cedar-fund-iv";
 import { northstarRetail } from "./northstar-retail";
+import { forgeline } from "./forgeline";
 
 /**
  * Case catalog. Only cases listed here are playable; each must have an answer key in keys/index.ts and pass
  * scripts/validate-lab-cases.ts. Unfinished cases are never added here.
  */
-export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail];
+export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail, forgeline];
 
 export function getCase(id: string): LabCase | undefined {
   return CASES.find((c) => c.id === id);

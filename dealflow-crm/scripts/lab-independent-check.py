@@ -196,3 +196,52 @@ print("patchbay downside: diluted", ours_d / tot_d, "proceeds @60", 60 * ours_d 
 print("linden downside (T-12 opex)", linden(27, 0.95, g=0.01, prem=0.08, down=3.0, exit_cap=0.0625)["irr"])
 cd = cedar(0.85, delay=2, haircut=0.8)
 print("cedar downside moic", cd["moic"])
+
+# ---------- ForgeLine (cyclical credit) ----------
+# Annual: cash interest 10% on opening principal, 1% amortization of original face, 50% sweep of cash above the
+# $2M minimum (after repaying any revolver), revolver draws to restore minimum cash; a shortfall beyond the cash
+# cushion is a missed payment -> recovery 55% of the claim (revolver first) one year later. Funding 98% of face.
+def forgeline(face, e1, growth, nwc, revolver=0.0, years=5, rate=0.10, capex=2.5, taxes=1.0):
+    P, R, C = face, 0.0, 2.0
+    flows = [-face * 0.98]
+    for k in range(years):
+        e = e1 * (1 + growth) ** k
+        interest = rate * P
+        fcf = e - interest - rate * R - taxes - capex - nwc
+        amort = min(0.01 * face, P)
+        pre = C + fcf - amort
+        sweep = 0.0
+        short = 0.0
+        if pre >= 2.0:
+            repay = min(R, pre - 2.0); R -= repay; pre -= repay
+            elig = max(0.0, min(fcf - amort - repay, pre - 2.0))
+            sweep = min(0.5 * elig, P - amort)
+            C = pre - sweep
+        else:
+            gap = 2.0 - pre
+            draw = min(gap, max(0.0, revolver - R)); R += draw
+            short = gap - draw
+            C = 2.0
+            if short > 1e-9:
+                used = min(short, 2.0); C = 2.0 - used; short -= used
+        P_close = P - amort - sweep
+        flows.append(max(0.0, interest + amort + sweep - short))
+        if short > 1e-9:
+            claim = P_close + short
+            value = 0.55 * (claim + R)
+            rec = min(claim, value - min(value, R))
+            flows.append(rec)
+            return {"irr": irr(flows), "loss": claim - rec, "default_year": k + 1}
+        P = P_close
+        if k == 0:
+            first_cushion = fcf - amort
+    flows[-1] += P
+    return {"irr": irr(flows), "loss": 0.0, "cushion1": first_cushion}
+
+print("forgeline lev", 55 / 11, "cov", 11 / (0.10 * 55), "kessler receivables", 0.3 * 100 * 45 / 365)
+print("forgeline base", forgeline(55, 11, 0.03, 0.5))
+print("forgeline downside cushion1 (55, 8.0, nwc 1.5)", 8 - 5.5 - 1 - 2.5 - 1.5 - 0.55)
+print("forgeline event cushion1 at 55", 9.5 - 5.5 - 1 - 2.5 - 2 - 0.55)
+print("forgeline event 55 no revolver", forgeline(55, 9.5, 0.02, 2.0))
+print("forgeline event 45 no revolver", forgeline(45, 9.5, 0.02, 2.0))
+print("forgeline event 45 + $4M revolver", forgeline(45, 9.5, 0.02, 2.0, revolver=4))
