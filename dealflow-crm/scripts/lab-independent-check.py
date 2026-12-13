@@ -494,3 +494,35 @@ print("union sq base (10 mo)", union_sq(), "halden (4 mo)", union_sq(free=4))
 print("union sq downside", union_sq(g=0.0, cap=0.08))
 print("union sq event 65/60/55", union_sq(refi_ltv=0.5)[1], union_sq(refi_ltv=0.5, ltv=0.6)[1], union_sq(refi_ltv=0.5, ltv=0.55))
 print("union sq event 55% promote 15", union_sq(refi_ltv=0.5, ltv=0.55, promote=0.15)[0], "LP share of $10M", 0.8 * 0.9 * 10)
+
+# ---------- Meridian Portfolio (stale marks, unfunded) ----------
+# Buyer pays bid x ref NAV + calls since - dists since at t0. NAV acquired = (ref + calls - dists) x (1 + mark).
+# Each fund exits in its year (+delay) at share x NAV x multiple x haircut, less 20% carry on gains over basis.
+# Fees 1.5% of remaining NAV (before that year's exits). Unfunded $25M called evenly over 3 years, returned at
+# 1.2x (less carry on the gain) at year 3 + 2 + delay.
+def meridian(bid, mark=-0.08, delay=0, haircut=1.0):
+    funds = [(0.35, 1, 1.15), (0.15, 2, 1.10), (0.25, 3, 1.50), (0.15, 4, 1.60), (0.10, 5, 1.40)]
+    nav0 = (120 + 2 - 8) * (1 + mark)
+    horizon = max(y + delay for _, y, _ in funds) + 1
+    horizon = max(horizon, 3 + 1 + 1)
+    flows = [0.0] * (horizon + 1)
+    flows[0] = -(bid * 120 + 2 - 8)
+    remaining = nav0
+    for t in range(1, horizon + 1):
+        if t <= 3: flows[t] -= 25 / 3
+        fee = 0.015 * remaining
+        d = 0.0
+        for s, y, m in funds:
+            if y + delay == t:
+                basis = nav0 * s; gross = basis * m * haircut
+                d += gross - 0.2 * max(0.0, gross - basis); remaining -= basis
+        if t == min(horizon, 3 + 2 + delay):
+            d += 25 * 1.2 - 0.2 * 25 * 0.2
+        flows[t] += d - fee
+    pos = sum(f for f in flows if f > 0); neg = -sum(f for f in flows if f < 0)
+    return irr(flows), pos / neg
+
+print("meridian 82% -8%", meridian(0.82), "June marks", meridian(0.82, mark=0.0))
+print("meridian downside MOIC", meridian(0.82, delay=2, haircut=0.85)[1])
+print("meridian event 82%", meridian(0.82, mark=-0.12), "76%", meridian(0.76, mark=-0.12))
+print("meridian real discount", 1 - 92.4 / (114 * 0.92), "nimbus", 0.25 * 0.3 + 0.15 * 0.4)
