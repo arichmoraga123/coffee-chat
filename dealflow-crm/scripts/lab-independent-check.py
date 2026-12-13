@@ -57,3 +57,76 @@ e0 = eq/1.15**5; print("max bid @15%", e0 + 98 - 5)
 print("equity at 85 face", 250+5-85*0.98, "extra", (250+5-85*0.98)-(250+5-98))
 fs, eqs = sponsor(250, 18, 0.02, 10, cash_rate=0.095, capex=3.5, nwc=3, tax=1)
 print("stress sponsor flows", fs)
+
+# ---------- Patchbay (seed VC) ----------
+# Closed-form pool shuffle with a discounted SAFE: preFD = (base - poolNow) / (1 - t*Post/Pre - 1/(Pre*(1-d)))... solved directly.
+pre, new, t, base, pool_now, safe_amt, d = 12.0, 3.0, 0.10, 8.5, 0.5, 1.0, 0.20
+post_ratio = (pre + new) / pre
+# preFD = base + (t*post_ratio*preFD - pool_now) + safe_amt*preFD/(pre*(1-d))
+preFD = (base - pool_now) / (1 - t * post_ratio - safe_amt / (pre * (1 - d)))
+price = pre / preFD
+post_sh = preFD * post_ratio
+print("patchbay price", price, "founders", 8 / post_sh, "ours", (2 / price) / post_sh)
+p2 = 40 / post_sh
+ours = 2 / price + 1 / p2
+tot = post_sh + 8 / p2
+print("patchbay diluted", ours / tot, "proceeds@300", 300 * ours / tot)
+
+def runway(cash, mrr, newm, ng, churn, gm, opex, og):
+    for m in range(1, 121):
+        mrr = mrr * (1 - churn) + newm
+        cash -= opex - mrr * gm
+        if cash < 0:
+            return m
+        newm *= 1 + ng
+        opex *= 1 + og
+    return 120
+
+print("patchbay runway proposed (MRR 100k)", runway(0.9 + 3, 0.10, 0.012, 0.03, 0.02, 0.8, 0.45, 0.02))
+print("patchbay runway after event, $4M round, flat 0.40 opex", runway(0.9 + 4, 0.088, 0.012, 0.0, 0.03, 0.8, 0.40, 0.0))
+
+# ---------- Linden Court (multifamily value-add) ----------
+# Each group of 30 units: rent $/unit/yr. A renovated group rolls in its year: 2 months dark, 0.5 month free,
+# then market x (1+g)^(t-1) x 1.15. Unrenovated groups escalate 3%/yr. NOI before reno/reserve.
+def linden(price, opex1, ltv=0.65, rate=0.06, exit_cap=0.055, years=5, g=0.03, esc=0.03, prem=0.15, reno=12000,
+           down=2.0, free=0.5, vac=0.05, bad=0.01, other=0.15, og=0.03, reserve=0.036, sale=0.02, close=0.02, fee=0.01):
+    groups = [(18000, 19200, 1, True), (18000, 19200, 2, True), (18600, 19200, 3, True), (21000, 21000, None, False)]
+    loan = ltv * price
+    pmt = loan * rate / (1 - (1 + rate) ** -30)
+    bal = loan
+    noi, ds, cap = [], [], []
+    for t in range(1, years + 2):
+        gpr = dark = conc = 0.0
+        reno_cost = 0.0
+        for rent, mkt, roll, renov in groups:
+            in_place = 30 * rent * (1 + esc) ** (t - 1) / 1e6
+            new = 30 * mkt * (1 + g) ** (t - 1) * (1 + prem) / 1e6
+            if roll is None or t < roll:
+                gpr += in_place
+            else:
+                gpr += new
+                if t == roll:
+                    dark += new * down / 12
+                    conc += new * free / 12
+                    reno_cost += 30 * reno / 1e6
+        occ = gpr - dark
+        gv = vac * occ
+        bd = bad * (occ - gv - conc)
+        egi = occ - gv - conc - bd + other * (1 + g) ** (t - 1)
+        noi.append(egi - opex1 * (1 + og) ** (t - 1))
+        if t <= years:
+            interest = rate * bal
+            d = interest if t <= 2 else pmt
+            bal -= d - interest
+            ds.append(d)
+            cap.append(reno_cost + reserve)
+    equity0 = price * (1 + close) + loan * fee - loan
+    flows = [-equity0] + [noi[k] - cap[k] - ds[k] for k in range(years)]
+    flows[-1] += noi[years] / exit_cap * (1 - sale) - bal
+    return {"y1dscr": noi[0] / ds[0], "goingIn": noi[0] / price, "irr": irr(flows), "flows": [round(x, 5) for x in flows]}
+
+print("linden T-12 cap", 1.281 / 27, "T-12 IO DSCR", 1.281 / (0.06 * 0.65 * 27), "broker cap", 1.401 / 27)
+print("linden base (T-12 opex)", linden(27, 0.95))
+print("linden seller opex", linden(27, 0.83))
+print("linden event (opex 1.07)", linden(27, 1.07))
+print("linden event at $24.0M", linden(24, 1.07))

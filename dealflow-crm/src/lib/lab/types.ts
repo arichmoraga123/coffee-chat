@@ -361,8 +361,8 @@ export type CaseKey = {
   defensible: { decision: string; when: string }[];
   /** Concepts to drill when a checkpoint is missed. */
   drills: Record<string, string>;
-  /** Independently computed reference values (also asserted in tests). */
-  fixtures: { label: string; value: number; unit: Unit }[];
+  /** Independently computed reference values. With `check`, the validator asserts the engine reproduces them. */
+  fixtures: { label: string; value: number; unit: Unit; check?: { scenario: ScenarioId; metric: string; set?: Inputs; tol?: number } }[];
 };
 
 export type Memo = {

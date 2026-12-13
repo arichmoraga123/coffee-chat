@@ -163,7 +163,7 @@ export function Workspace({ lockedScenario, title }: { lockedScenario?: Scenario
       <p className="text-[13px] text-ink-2">{scen === "event" ? "The event scenario applies the notice's proposed changes on top of your Base view." : c.scenarioNotes[scen as keyof typeof c.scenarioNotes]}</p>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]">
-        <aside aria-label="Assumptions" className="space-y-3 rounded-[var(--radius-lg)] border border-border bg-surface p-3 lg:max-h-[78vh] lg:overflow-y-auto">
+        <aside aria-label="Assumptions" className="order-2 space-y-3 rounded-[var(--radius-lg)] lg:order-1 border border-border bg-surface p-3 lg:max-h-[78vh] lg:overflow-y-auto">
           <div className="flex items-center justify-between gap-2">
             <p className="text-[13px] font-medium text-ink">Assumptions</p>
             <div className="flex items-center gap-1">
@@ -201,7 +201,7 @@ export function Workspace({ lockedScenario, title }: { lockedScenario?: Scenario
           ))}
         </aside>
 
-        <div className="min-w-0 space-y-4">
+        <div className="order-1 min-w-0 space-y-4 lg:order-2">
           <TestsStrip result={result} />
           <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
             {headline.map((m) => (

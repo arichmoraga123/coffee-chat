@@ -9,6 +9,7 @@ import { ENGINES } from "../src/lib/lab/engines";
 import type { CheckpointCategory } from "../src/lib/lab/types";
 
 let errors = 0;
+let checkedFixtures = 0;
 const err = (c: string, m: string) => {
   errors++;
   console.error(`✗ ${c}: ${m}`);
@@ -49,7 +50,7 @@ for (const c of CASES) {
       continue;
     }
     if (ck.kind !== cp.kind) err(c.id, `checkpoint ${cp.id} kind ${cp.kind} vs key ${ck.kind}`);
-    if (ck.hints.length !== 3 || ck.hints.some((h) => h.trim().length < 5)) err(c.id, `checkpoint ${cp.id} needs three hints`);
+    if (!ck.hints || ck.hints.length !== 3 || ck.hints.some((h) => h.trim().length < 5)) err(c.id, `checkpoint ${cp.id} needs three hints`);
     if (ck.kind === "evidence") for (const r of [...ck.required, ...(ck.alternatives ?? []).flat()]) if (!rowIds.has(r)) err(c.id, `checkpoint ${cp.id} evidence ${r} is not an exhibit row`);
     if (ck.kind === "choice") for (const id of ck.correct) if (!cp.options?.some((o) => o.id === id)) err(c.id, `checkpoint ${cp.id} correct option ${id} missing`);
     if ((cp.kind === "numeric" || cp.kind === "prediction") && !cp.unit) err(c.id, `checkpoint ${cp.id} needs a unit`);
@@ -82,13 +83,21 @@ for (const c of CASES) {
     }
   }
   if (k.fixtures.length < 3) err(c.id, "needs ≥ 3 independently checked fixtures");
+  for (const f of k.fixtures) {
+    if (!f.check) continue;
+    const r = compute(c, { ...authored(c, f.check.scenario, {}, k.event), ...(f.check.set ?? {}) });
+    const v = findMetric(r, f.check.metric)?.value ?? null;
+    const tol = f.check.tol ?? (f.unit === "pct" ? 0.0001 : 0.005);
+    if (v === null || Math.abs(v - f.value) > tol) err(c.id, `fixture "${f.label}": engine ${v} vs independent ${f.value}`);
+    else checkedFixtures++;
+  }
 }
 function sensibleKey(key: string, keys: Set<string>) {
   return keys.has(key);
 }
 
 const strategies = new Set(CASES.map((c) => c.strategy));
-console.log(`Lab catalog: ${CASES.length} playable cases across ${strategies.size} strategies.`);
+console.log(`Lab catalog: ${CASES.length} playable cases across ${strategies.size} strategies. ${checkedFixtures} independent fixtures reproduced by the engines.`);
 if (errors) {
   console.error(`${errors} problem(s).`);
   process.exit(1);
