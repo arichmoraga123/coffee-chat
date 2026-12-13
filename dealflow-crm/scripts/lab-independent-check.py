@@ -166,3 +166,33 @@ print("cedar event (delay 1) 85%", cedar(0.85, delay=1))
 print("cedar event 76%", cedar(0.76, delay=1))
 print("cedar event 80% + 25% deferred", cedar(0.80, delay=1, defer=0.25))
 print("cedar fund TVPI/DPI", (38 + 40) / 46, 38 / 46)
+
+# ---------- Northstar Retail (long/short equity) ----------
+eps_implied = 30 / 13
+margin_implied = (eps_implied * 130 / (1 - 0.25) + 40) / 8000
+bull_px = ((8000 * 0.07 - 40) * 0.75 / 130) * 14
+print("northstar implied margin", margin_implied, "bull price", bull_px)
+def ns_pnl(w, px, months, nav=500.0, entry=30.0, div=0.02, hedge_w=0.0, hedge_ret=0.0, borrow=0.005):
+    notional = w * nav
+    pnl = notional * (px / entry - 1) + div * notional * months / 12
+    if hedge_w:
+        pnl += -hedge_w * nav * hedge_ret - borrow * hedge_w * nav * months / 12
+    return pnl
+sc = [(42, 12, 0.3, 0.10), (34.5, 12, 0.45, 0.05), (20, 6, 0.25, -0.15)]
+for label, w, hw in [("long 5%", 0.05, 0), ("long 3%", 0.03, 0), ("pair 5/5", 0.05, 0.05)]:
+    p = [ns_pnl(w, px, m, hedge_w=hw, hedge_ret=h) for px, m, _, h in sc]
+    exp = sum(q * x for (_, _, q, _), x in zip(sc, p))
+    print("northstar", label, "expected bps", exp / 500 * 1e4, "stress bps", -min(p) / 500 * 1e4)
+bear_ret = ns_pnl(1.0, 20, 6) / 500  # stress return per unit of notional
+print("northstar max long weight", 0.01 / -bear_ret, "realized at $24 (5%)", 25 * (24 / 30 - 1))
+down = [ns_pnl(0.05, 42, 12), ns_pnl(0.05, 34.5, 12), ns_pnl(0.05, 17, 6)]
+print("northstar downside expected bps", (0.2 * down[0] + 0.4 * down[1] + 0.4 * down[2]) / 500 * 1e4, "max weight at $17", 0.01 / -(17 / 30 - 1 + 0.01))
+
+# ---------- Prediction checks (downside scenarios) ----------
+p2d = 24 / post_sh
+ours_d = 2 / price + 1 / p2d
+tot_d = post_sh + 8 / p2d
+print("patchbay downside: diluted", ours_d / tot_d, "proceeds @60", 60 * ours_d / tot_d, "moic", 60 * ours_d / tot_d / 3)
+print("linden downside (T-12 opex)", linden(27, 0.95, g=0.01, prem=0.08, down=3.0, exit_cap=0.0625)["irr"])
+cd = cedar(0.85, delay=2, haircut=0.8)
+print("cedar downside moic", cd["moic"])

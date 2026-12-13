@@ -19,7 +19,7 @@ async function login(page: Page) {
 }
 
 function display(v: number, unit?: Unit) {
-  const x = unit === "pct" || unit === "bps" || unit === "cents" ? v * 100 : v;
+  const x = unit === "pct" || unit === "cents" ? v * 100 : unit === "bps" ? v * 10000 : v;
   return String(Math.round(x * 10000) / 10000);
 }
 
