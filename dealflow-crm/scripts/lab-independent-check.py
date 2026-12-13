@@ -337,3 +337,41 @@ print("atlas stand-alone extra cost", 6 - 2, "EBITDA - capex", 40 - 4 - 10, "val
 print("atlas base (sa 4, capex 10)", atlas(320, 4, 10), "seller (sa 0, capex 5)", atlas(320, 0, 5))
 print("atlas downside", atlas(320, 4, 10, g=0.0, exit_mult=7.5))
 print("atlas event (sa 5.5)", atlas(320, 5.5, 10), "at $280M", atlas(280, 5.5, 10))
+
+# ---------- Cobalt Health (Series A, cohort churn) ----------
+# Closed-form pool shuffle: post shares = post$/p, pool top-up = target*post - existing pool, pre FD = pre$/p.
+def cobalt_round(pre, new, target=0.12, base=14.0, pool=1.2):
+    p = (pre - target * (pre + new)) / (base - pool)   # pre$/p = base + target*(pre+new)/p - pool
+    return p, (pre + new) / p
+
+def cobalt_ops(churn, opex0=1.1, og=0.02, new0=0.03, ng=0.01, mrr0=0.5, gm=0.7, cash=15.0):
+    mrr, new, ox, burn12, runway = mrr0, new0, opex0, 0.0, None
+    for m in range(1, 121):
+        mrr = mrr * (1 - churn) + new
+        b = ox - mrr * gm
+        cash -= b
+        if m <= 12: burn12 += b
+        if m == 12: arr_add = (mrr - mrr0) * 12
+        if runway is None and cash < 0: runway = m
+        new *= 1 + ng; ox *= 1 + og
+    return burn12 / arr_add, runway
+
+p, post_sh = cobalt_round(48, 12)
+print("cobalt price", p, "ownership", (8 / p) / post_sh, "retention12", 0.965 ** 12, "lifetime", 1 / 0.035)
+print("cobalt burn multiple / runway at 3.5%", cobalt_ops(0.035), "at 1.5%", cobalt_ops(0.015), "event 4.5%", cobalt_ops(0.045))
+print("cobalt plan (40 pre, 15 round, 0.95 flat)", cobalt_ops(0.035, opex0=0.95, og=0.0, cash=18.0), "ownership", 9 / 55)
+# Downside: Series B $30M at $60M pre (price = 60 / post-A shares); we follow on $3M; non-participating prefs all convert at $150M.
+post_a = post_sh
+pb = 60 / post_a
+ours = 8 / p + 3 / pb
+total = post_a + 30 / pb
+print("cobalt downside moic", ours / total * 150 / 11)
+# Base Series B is $30M at $150M pre. At a $150M exit it is worth 30/180 x 150 = $25M as converted, so it keeps its
+# $30M preference (including our $3M follow-on); everyone else shares the remaining $120M. At $900M it converts.
+ours_a = 8 / p
+pb_base = 150 / post_a
+b_sh = 30 / pb_base
+at150 = 3 + 120 * ours_a / post_a
+assert b_sh / (post_a + b_sh) * 150 < 30
+at900 = 900 * (ours_a + 3 / pb_base) / (post_a + b_sh)
+print("cobalt expected", 0.4 * 0 + 0.4 * at150 + 0.2 * at900, "proceeds at 150", at150)
