@@ -245,3 +245,33 @@ print("forgeline event cushion1 at 55", 9.5 - 5.5 - 1 - 2.5 - 2 - 0.55)
 print("forgeline event 55 no revolver", forgeline(55, 9.5, 0.02, 2.0))
 print("forgeline event 45 no revolver", forgeline(45, 9.5, 0.02, 2.0))
 print("forgeline event 45 + $4M revolver", forgeline(45, 9.5, 0.02, 2.0, revolver=4))
+
+# ---------- HarborPoint (PIK amendment) ----------
+# Cash rate 10.5%; a toggle share t of it accrues as PIK plus a PIK premium; 1% amortization of face;
+# 50% (or 100%) sweep of cash above $3M; balloon after 4 years vs 6.0x final-year EBITDA.
+def harbor(face, e1, g, t, pik_prem, fee, sweep=0.5, years=4):
+    P, C = face, 3.0
+    flows = [-face * (1 - fee)]
+    for k in range(years):
+        e = e1 * (1 + g) ** k
+        cash_int = 0.105 * (1 - t) * P
+        pik = (0.105 * t + pik_prem) * P
+        fcf = e - cash_int - 0.5 - 3.0
+        amort = 0.01 * face
+        pre = C + fcf - amort
+        sw = min(sweep * max(0.0, min(fcf - amort, pre - 3.0)), P + pik - amort) if pre >= 3 else 0.0
+        C = pre - sw if pre >= 3 else 3.0
+        P = P + pik - amort - sw
+        flows.append(cash_int + amort + sw)
+        if k == 0:
+            cushion = fcf - amort
+            pik1 = pik
+    flows[-1] += P
+    ey = e1 * (1 + g) ** (years - 1)
+    return {"pik1": pik1, "cushion1": cushion, "balloon": P, "refi_x": P / ey, "gap_at_6x": P - 6 * ey, "irr": irr(flows)}
+
+print("harbor lev", 80 / 14)
+print("harbor requested (14)", harbor(80, 14, 0.02, 0.5, 0.01, 0.01))
+print("harbor downside requested", harbor(80, 12, -0.04, 0.5, 0.01, 0.01))
+print("harbor event requested", harbor(80, 12.5, -0.02, 0.5, 0.01, 0.01))
+print("harbor event $70M, 25% toggle, 100% sweep", harbor(70, 12.5, -0.02, 0.25, 0.01, 0.01, sweep=1.0))
