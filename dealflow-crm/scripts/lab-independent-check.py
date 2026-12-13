@@ -310,3 +310,30 @@ print("meadow entry multiple on documented", 276 / 22.5, "acquired share of 2025
 print("meadow base (22.5)", meadow(276, 22.5, 0.04, 11.5), "seller (24)", meadow(276, 24, 0.04, 11.5))
 print("meadow downside", meadow(276, 22.5, 0.025, 10, addon_year=0))
 print("meadow event (add-on Y3 at 8x)", meadow(276, 22.5, 0.04, 11.5, addon_year=3, addon_mult=8), "at $225M", meadow(225, 22.5, 0.04, 11.5, addon_year=3, addon_mult=8))
+
+# ---------- Atlas Packaging (carve-out LBO) ----------
+# $200M term loan at 9.25% cash (SOFR 4% + 5.25%), 98% proceeds, 1% amortization, 50% sweep above $5M minimum
+# cash; stand-alone costs deducted from segment EBITDA every year; taxes 25% of (EBITDA - $11M D&A - interest);
+# working capital $1M; exit 1% costs; 5% management options; no rollover.
+def atlas(price, standalone, capex, g=0.05, exit_mult=8.5, face=200.0):
+    eq0 = price + 6 + 5 - face * 0.98
+    flows = [-eq0]
+    P, C = face, 5.0
+    for k in range(5):
+        e = 40 * (1 + g) ** k - standalone
+        interest = 0.0925 * P
+        tax = 0.25 * max(0.0, e - 11 - interest)
+        fcf = e - interest - tax - capex - 1
+        amort = 0.01 * face
+        pre = C + fcf - amort
+        sw = min(0.5 * max(0.0, min(fcf - amort, pre - 5)), P - amort)
+        C = pre - sw
+        P = P - amort - sw
+        flows.append(0.0)
+    flows[-1] += (exit_mult * e * 0.99 - (P - C)) * 0.95
+    return irr(flows)
+
+print("atlas stand-alone extra cost", 6 - 2, "EBITDA - capex", 40 - 4 - 10, "value of cost", 4 * 8.5)
+print("atlas base (sa 4, capex 10)", atlas(320, 4, 10), "seller (sa 0, capex 5)", atlas(320, 0, 5))
+print("atlas downside", atlas(320, 4, 10, g=0.0, exit_mult=7.5))
+print("atlas event (sa 5.5)", atlas(320, 5.5, 10), "at $280M", atlas(280, 5.5, 10))
