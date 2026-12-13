@@ -526,3 +526,20 @@ print("meridian 82% -8%", meridian(0.82), "June marks", meridian(0.82, mark=0.0)
 print("meridian downside MOIC", meridian(0.82, delay=2, haircut=0.85)[1])
 print("meridian event 82%", meridian(0.82, mark=-0.12), "76%", meridian(0.76, mark=-0.12))
 print("meridian real discount", 1 - 92.4 / (114 * 0.92), "nimbus", 0.25 * 0.3 + 0.15 * 0.4)
+
+# ---------- Summit Continuation Fund (sell vs roll) ----------
+# Sell: 8% x price% x $270M today. Roll: 8% of (fees of 1% x NAV each year until exit; exit at year 4 + delay of
+# NAV x 1.75 x haircut less carry on the gain over NAV), discounted at 12%.
+def summit_cv(price=0.9, haircut=0.8, delay=0, carry=0.15, fee=0.01, disc=0.12):
+    T = 4 + delay
+    gross = 270 * 1.75 * haircut
+    pv = 0.0
+    for t in range(1, T + 2):
+        f = -fee * 270 if t <= T else 0.0
+        if t == T: f += gross - carry * max(0.0, gross - 270)
+        pv += 0.08 * f / (1 + disc) ** t
+    return pv - 0.08 * price * 270, pv
+
+print("summit cv 90% 1.40x", summit_cv(), "GP 1.75x", summit_cv(haircut=1.0)[0], "better terms", summit_cv(carry=0.1, fee=0.0075)[0])
+print("summit cv downside roll PV", summit_cv(haircut=0.7, delay=2)[1], "event 80%", summit_cv(price=0.8)[0])
+print("summit cv flip price", summit_cv()[1] / 21.6, "GP carry", 0.2 * (243 - 150), "implied", 1.75 ** 0.25 - 1)

@@ -125,6 +125,7 @@ export const secondariesEngine: EngineDef = {
       metric("fundDpi", "Fund DPI (original fund)", "x", "Reference date", hist ? hist.distributed / hist.paidIn : null, "Distributions ÷ paid-in", hist ? `${n(hist.distributed)} ÷ ${n(hist.paidIn)}` : "", "", "", [], "No fund history in this case."),
       metric("lpSell", "LP proceeds if selling", "usd_m", "At close", lpSell, "LP stake × closing price", lpSell !== null ? `${pct(lpStake)} × ${n(m.cp.price)}` : "", "Cash today.", "", ["lpStake"], "Not a GP-led case."),
       metric("lpRoll", "LP value if rolling (PV)", "usd_m", "Today", lpRoll, "PV at LP discount rate of rolled share of distributions after reset carry", lpRoll !== null ? `at ${pct(get(i, "lpDiscount", 0.12))}` : "", "Compare with selling: roll if PV > sale proceeds.", "Comparing undiscounted roll proceeds to cash today.", ["resetCarry"], "Not a GP-led case."),
+      metric("rollAdvantage", "Rolling minus selling (PV)", "usd_m", "Today", lpRoll !== null && lpSell !== null ? lpRoll - lpSell : null, "LP value if rolling (PV) − LP proceeds if selling", lpRoll !== null && lpSell !== null ? `${n(lpRoll)} − ${n(lpSell)}` : "", "Positive: rolling is worth more than the cash offered today, at your discount rate.", "Comparing the GP's projected multiple with the sale price without discounting or fees.", ["lpDiscount", "pricePct", "exitHaircut"], "Not a GP-led case."),
     ];
     const periods = m.flows.map((_, t) => `Y${t}`);
     return {
