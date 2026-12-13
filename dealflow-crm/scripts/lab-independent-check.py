@@ -375,3 +375,44 @@ at150 = 3 + 120 * ours_a / post_a
 assert b_sh / (post_a + b_sh) * 150 < 30
 at900 = 900 * (ours_a + 3 / pb_base) / (post_a + b_sh)
 print("cobalt expected", 0.4 * 0 + 0.4 * at150 + 0.2 * at900, "proceeds at 150", at150)
+
+# ---------- LoomWorks (Series D, preference stack) ----------
+# Brute-force waterfall: try every set of converting non-participating classes and keep the one where no class
+# wants to switch (a stable election), independent of the engine's iterative solver.
+from itertools import combinations
+
+def waterfall(classes, value):
+    """classes: dict id -> (shares, pref, participating, rank) ; common has pref None."""
+    prefs = [k for k, c in classes.items() if c[1] is not None and not c[2]]
+    def pay(conv):
+        out, left = {k: 0.0 for k in classes}, value
+        holders = [k for k, c in classes.items() if c[1] is not None and k not in conv]
+        for r in sorted({classes[k][3] for k in holders}, reverse=True):
+            g = [k for k in holders if classes[k][3] == r]
+            due = sum(classes[k][1] for k in g)
+            paid = min(left, due)
+            for k in g: out[k] += paid * classes[k][1] / due
+            left -= paid
+        sharers = [k for k, c in classes.items() if c[1] is None or k in conv or c[2]]
+        tot = sum(classes[k][0] for k in sharers)
+        for k in sharers: out[k] += left * classes[k][0] / tot
+        return out
+    for n_ in range(len(prefs) + 1):
+        for conv in combinations(prefs, n_):
+            conv = set(conv); base = pay(conv)
+            if all((pay(conv ^ {k})[k] <= base[k] + 1e-9) for k in prefs):
+                return base
+    raise RuntimeError("no stable election")
+
+def loom(pre, inv, mult, part, senior, value):
+    price = pre / 64.0
+    cl = {"common": (36.0, None, False, 0), "a": (8.0, 8.0, False, 0), "b": (10.0, 30.0, False, 0), "c": (10.0, 100.0, False, 0),
+          "d": (inv / price, mult * inv, part, 10 if senior else 0)}
+    out = waterfall(cl, value)
+    return out["d"], out, price
+
+print("loom proposal @400", loom(576, 60, 1, False, False, 400)[0] / 60, "common/share", loom(576, 60, 1, False, False, 400)[1]["common"] / 36)
+print("loom downside pari", loom(576, 60, 1, False, False, 150)[0] / 60, "senior", loom(576, 60, 1, False, True, 150)[0] / 60)
+print("loom plan 70/400/1x part senior @400", loom(400, 70, 1, True, True, 400)[0] / 70, "@300", loom(400, 70, 1, True, True, 300)[0] / 70,
+      "common/share @400", loom(400, 70, 1, True, True, 400)[1]["common"] / 36)
+print("loom 1.5x np 70/480 @300", loom(480, 70, 1.5, False, True, 300)[0] / 70, "@820", loom(480, 70, 1.5, False, True, 820)[0], "@830", loom(480, 70, 1.5, False, True, 830)[0])
