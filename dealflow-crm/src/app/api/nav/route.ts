@@ -47,5 +47,6 @@ export async function GET() {
     tasksDue,
     notificationsUnread,
     sidebarCollapsed: user?.sidebarCollapsed ?? null,
+    lab: ["1", "true"].includes((process.env.LAB_ENABLED ?? "").toLowerCase()) || user?.role === "ADMIN",
   });
 }

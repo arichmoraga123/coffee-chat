@@ -11,7 +11,7 @@
     "db:seed": "prisma db seed",
     "db:publish-deals": "npx tsx prisma/publish-deals.ts",
     "validate-lessons": "npx tsx scripts/validate-lessons.ts",
-    "prebuild": "npm run validate-lessons && npm run validate-questions",
+    "prebuild": "npm run validate-lessons && npm run validate-questions && npm run test:lab",
     "learn:convert": "npx tsx scripts/learn/convert-content.ts && npm run validate-lessons",
     "learn:check": "npx tsx scripts/learn/check-fidelity.ts",
     "validate-questions": "npx tsx scripts/validate-questions.ts",
@@ -30,7 +30,8 @@
     "test-group-finder": "npx tsx scripts/test-group-finder.ts",
     "test-fit": "npx tsx scripts/test-fit.ts",
     "test-partial-json": "npx tsx scripts/test-partial-json.ts",
-    "test-group-points": "npx tsx scripts/test-group-points.ts"
+    "test-group-points": "npx tsx scripts/test-group-points.ts",
+    "test:lab": "npx tsx scripts/test-lab-engines.ts && npx tsx scripts/validate-lab-cases.ts"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"

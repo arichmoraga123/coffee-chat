@@ -20,7 +20,7 @@ export function CommandPalette({ open, onOpenChange, role }: { open: boolean; on
     for (const g of NAV_GROUPS) {
       if (g.audience === "admin" && role !== "ADMIN") continue;
       if (g.audience === "mentor" && role !== "MENTOR" && role !== "ADMIN") continue;
-      for (const it of g.items) out.set(it.href, it.label);
+      for (const it of g.items) if (it.audience !== "lab" || role === "ADMIN") out.set(it.href, it.label);
     }
     for (const s of SECTION_TABS) for (const t of s.tabs) if (!out.has(t.href)) out.set(t.href, t.label);
     return [...out.entries()].map(([href, label]) => ({ href, label }));

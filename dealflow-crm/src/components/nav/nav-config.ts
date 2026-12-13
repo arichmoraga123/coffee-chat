@@ -6,6 +6,7 @@ import {
   CalendarDays,
   ClipboardCheck,
   FileText,
+  FlaskConical,
   GraduationCap,
   Home,
   LayoutGrid,
@@ -31,6 +32,8 @@ export type NavItem = {
   /** Extra path prefixes that should mark this item active (its tab pages). */
   also?: string[];
   count?: "dailyLeft" | "mentorOpen" | "unread" | "pendingChallenges" | "tasksDue";
+  /** Item shown only behind a feature flag (the Underwriting Lab). */
+  audience?: "lab";
 };
 export type NavGroup = { id: string; label: string; items: NavItem[]; audience?: "club" | "admin" | "mentor" };
 
@@ -44,6 +47,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/learn", label: "Lessons", icon: BookOpen },
       { href: "/practice", label: "Practice", icon: Target, also: ["/questions"] },
       { href: "/practice/daily", label: "Daily set", icon: ClipboardCheck, count: "dailyLeft" },
+      { href: "/lab", label: "Underwriting Lab", icon: FlaskConical, audience: "lab" },
     ],
   },
   {

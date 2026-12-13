@@ -93,6 +93,7 @@ model User {
   openingReminders          OpeningReminder[]
   fitAnswers                FitAnswer[]
   groupFinderResults        GroupFinderResult[]
+  labAttempts               LabAttempt[]
   workbookProgress          WorkbookProgress[]
   clubPostProgress          ClubPostProgress[]
   clubJoinRequests          ClubJoinRequest[]
@@ -1647,4 +1648,32 @@ model FitContent {
   updatedAt DateTime @updatedAt
 
   @@index([kind, sortOrder])
+}
+
+/// Underwriting Lab attempt. `state` is client-writable working state; `grading` and `score` are written only by
+/// the server (answer checks, hints, diligence, negotiation, freeze, challenges). Submitted attempts are immutable.
+model LabAttempt {
+  id           String    @id @default(cuid())
+  userId       String
+  caseId       String
+  caseVersion  Int
+  calcVersion  Int
+  mode         String
+  status       String    @default("active")
+  seed         Int       @default(0)
+  timeLimitSec Int?
+  deadlineAt   DateTime?
+  rev          Int       @default(0)
+  state        Json
+  grading      Json
+  score        Json?
+  totalScore   Float?
+  parentId     String?
+  startedAt    DateTime  @default(now())
+  submittedAt  DateTime?
+  updatedAt    DateTime  @updatedAt
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, caseId, status])
+  @@index([userId, updatedAt])
 }

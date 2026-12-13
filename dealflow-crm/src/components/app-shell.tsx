@@ -22,14 +22,14 @@ import {
   type NavItem,
 } from "@/components/nav/nav-config";
 
-type NavCounts = { name: string; role: string; clubMember: boolean; clubRole: string | null; dailyLeft: number; mentorOpen: number; unread: number; pendingChallenges: number; tasksDue: number; notificationsUnread: number; sidebarCollapsed?: boolean | null };
+type NavCounts = { name: string; role: string; clubMember: boolean; clubRole: string | null; dailyLeft: number; mentorOpen: number; unread: number; pendingChallenges: number; tasksDue: number; notificationsUnread: number; sidebarCollapsed?: boolean | null; lab?: boolean };
 
 const SIDEBAR_KEY = "prospect:sidebar-collapsed";
 const MID_WIDTH = "(min-width: 1024px) and (max-width: 1279px)";
 
 /** Pages that open with the sidebar collapsed (they need the width). */
 function routeWantsCollapsed(pathname: string) {
-  return pathname === "/pipeline" || /^\/learn\/workbooks\/[^/]+\/guided/.test(pathname);
+  return pathname === "/pipeline" || /^\/learn\/workbooks\/[^/]+\/guided/.test(pathname) || /^\/lab\/a\/[^/]+$/.test(pathname);
 }
 
 function readStoredPref(): boolean | null {
@@ -56,7 +56,8 @@ function useMediaQuery(query: string) {
 const ROLE_LABEL: Record<string, string> = { ADMIN: "Admin", MENTOR: "Mentor", USER: "Member" };
 
 function visibleGroups(counts: NavCounts | null, role: string): NavGroup[] {
-  return NAV_GROUPS.filter((g) => {
+  const lab = Boolean(counts?.lab) || role === "ADMIN";
+  return NAV_GROUPS.map((g) => (g.items.some((i) => i.audience === "lab") ? { ...g, items: g.items.filter((i) => i.audience !== "lab" || lab) } : g)).filter((g) => {
     if (g.audience === "club") return Boolean(counts?.clubMember) || role === "ADMIN";
     if (g.audience === "admin") return role === "ADMIN";
     if (g.audience === "mentor") return role === "MENTOR";
