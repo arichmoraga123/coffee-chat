@@ -455,3 +455,42 @@ print("pier8 base (6 mo)", pier8(58, 0.6, 6), "seller (0)", pier8(58, 0.6, 0))
 print("pier8 downside", pier8(58, 0.6, 9, g=0.01, exit_cap=0.0675))
 print("pier8 event", pier8(58, 0.6, 12, ti=6), "at $54M / 45%", pier8(54, 0.45, 12, ti=6))
 print("pier8 lost Y2", 0.2 * 9.785 * 8 / 12, "mtm", 0.2 * 2.5)
+
+# ---------- Union Square Offices (office lease-up, refinancing, LP/GP waterfall) ----------
+# Floors 8-11 (20k SF each, market $45 growing g) lease at the start of Years 1-4 with `free` months free that year,
+# $80/SF TI and 6% LC on first-year rent. Floors 2-7: 120k SF at $42 with 2.5% bumps. 3% vacancy on occupied rent,
+# 0.5% bad debt on (occupied - vacancy - free), $0.2M other income (+g), $2.4M opex (+3%), $0.1M reserve.
+# Bridge: LTV x price at 7% interest-only. Refi test at end of Year 3: takeout = min(refi_ltv x NOI4/cap, NOI4/10%).
+def union_sq(ltv=0.65, free=10.0, g=0.025, cap=0.075, refi_ltv=0.55, promote=0.2, pref=0.08, price=68.0):
+    noi, capx = [], []
+    for t in range(1, 7):
+        inplace = 0.12 * 42 * 1.025 ** (t - 1)
+        mk = 0.02 * 45 * (1 + g) ** (t - 1)
+        leased = [f for f in range(1, 5) if f <= t]
+        gpr = inplace + mk * len(leased)
+        conc = mk * min(12, free) / 12 if t <= 4 else 0.0
+        vac = 0.03 * gpr
+        bad = 0.005 * (gpr - vac - conc)
+        n_ = gpr - vac - conc - bad + 0.2 * (1 + g) ** (t - 1) - 2.4 * 1.03 ** (t - 1)
+        noi.append(n_)
+        capx.append(0.1 + ((80 * 0.02 + 0.06 * mk) if t <= 4 else 0.0))
+    loan = ltv * price
+    gap = max(0.0, loan - min(refi_ltv * noi[3] / cap, noi[3] / 0.10))
+    sale = noi[5] / cap * 0.98 - loan
+    flows = [-(price * 1.015 + loan * 0.01 - loan)] + [noi[k] - capx[k] - 0.07 * loan for k in range(5)]
+    flows[-1] += sale
+    # Waterfall: pro rata (90/10) until capital + compounded pref is returned, then promote off the top.
+    owed, lp = -flows[0], [flows[0] * 0.9]
+    for t in range(1, 6):
+        owed *= 1 + pref
+        d = max(0.0, flows[t]); call = min(0.0, flows[t])
+        owed -= call
+        tier1 = min(d, max(0.0, owed)); owed -= tier1
+        rest = d - tier1
+        lp.append(0.9 * (call + tier1 + rest * (1 - promote)))
+    return irr(lp), gap, noi[3]
+
+print("union sq base (10 mo)", union_sq(), "halden (4 mo)", union_sq(free=4))
+print("union sq downside", union_sq(g=0.0, cap=0.08))
+print("union sq event 65/60/55", union_sq(refi_ltv=0.5)[1], union_sq(refi_ltv=0.5, ltv=0.6)[1], union_sq(refi_ltv=0.5, ltv=0.55))
+print("union sq event 55% promote 15", union_sq(refi_ltv=0.5, ltv=0.55, promote=0.15)[0], "LP share of $10M", 0.8 * 0.9 * 10)

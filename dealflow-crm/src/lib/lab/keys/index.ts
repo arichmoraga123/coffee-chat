@@ -13,5 +13,6 @@ import { atlasPackagingKey } from "./atlas-packaging";
 import { cobaltHealthKey } from "./cobalt-health";
 import { loomworksKey } from "./loomworks";
 import { pier8LogisticsKey } from "./pier8-logistics";
+import { unionSquareKey } from "./union-square";
 
-export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey, meadowDentalKey, atlasPackagingKey, cobaltHealthKey, loomworksKey, pier8LogisticsKey].map((k) => [k.caseId, k]));
+export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey, meadowDentalKey, atlasPackagingKey, cobaltHealthKey, loomworksKey, pier8LogisticsKey, unionSquareKey].map((k) => [k.caseId, k]));
