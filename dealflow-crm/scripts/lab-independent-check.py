@@ -130,3 +130,39 @@ print("linden base (T-12 opex)", linden(27, 0.95))
 print("linden seller opex", linden(27, 0.83))
 print("linden event (opex 1.07)", linden(27, 1.07))
 print("linden event at $24.0M", linden(24, 1.07))
+
+# ---------- Cedar Fund IV (LP interest secondary) ----------
+# Price = bid% x reference NAV + calls since - distributions since. Buyer then funds $4M over 2 years, returned at
+# 1.2x in year 4 (+delay). Each asset pays share x adjusted NAV x multiple, less 20% carry on the gain; fees 1.5%
+# of NAV still held at the start of each year.
+def cedar(bid, delay=0, haircut=1.0, defer=0.0):
+    ref, calls_since, dists_since = 40.0, 1.0, 6.0
+    adj = ref + calls_since - dists_since
+    price = bid * ref + calls_since - dists_since
+    assets = [(0.4, 1, 1.25), (0.3, 2, 1.15), (0.2, 3, 1.4), (0.1, 4, 0.5)]
+    horizon = max(y + delay for _, y, _ in assets) + 1
+    cf = [0.0] * (horizon + 1)
+    cf[0] -= price * (1 - defer)
+    cf[1] -= price * defer
+    held = adj
+    for t in range(1, horizon + 1):
+        if t <= 2:
+            cf[t] -= 2.0
+        cf[t] -= 0.015 * held
+        for share, y, mult in assets:
+            if y + delay == t:
+                basis = share * adj
+                gross = basis * mult * haircut
+                cf[t] += gross - 0.2 * max(0.0, gross - basis)
+                held -= basis
+        if t == 2 + 2 + delay:
+            cf[t] += 4.0 * 1.2 - 0.2 * 0.8
+    paid = -sum(x for x in cf if x < 0)
+    got = sum(x for x in cf if x > 0)
+    return {"price": price, "adjNav": adj, "disc": 1 - price / adj, "irr": irr(cf), "moic": got / paid, "flows": [round(x, 5) for x in cf]}
+
+print("cedar base 85%", cedar(0.85))
+print("cedar event (delay 1) 85%", cedar(0.85, delay=1))
+print("cedar event 76%", cedar(0.76, delay=1))
+print("cedar event 80% + 25% deferred", cedar(0.80, delay=1, defer=0.25))
+print("cedar fund TVPI/DPI", (38 + 40) / 46, 38 / 46)
