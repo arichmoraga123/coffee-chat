@@ -23,12 +23,13 @@ import { baybridgeDistribution } from "./baybridge-distribution";
 import { ironwoodFreight } from "./ironwood-freight";
 import { lakesideAuto } from "./lakeside-auto";
 import { cedarFundV } from "./cedar-fund-v";
+import { patchbayDebt } from "./patchbay-debt";
 
 /**
  * Case catalog. Only cases listed here are playable; each must have an answer key in keys/index.ts and pass
  * scripts/validate-lab-cases.ts. Unfinished cases are never added here.
  */
-export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail, forgeline, harborpoint, meadowDental, atlasPackaging, cobaltHealth, loomworks, pier8Logistics, unionSquare, meridianPortfolio, summitContinuation, signalFleet, redwoodMerger, beaconAnalytics, sunfieldSolar, baybridgeDistribution, ironwoodFreight, lakesideAuto, cedarFundV];
+export const CASES: LabCase[] = [summitLender, summitSponsor, patchbay, lindenCourt, cedarFundIV, northstarRetail, forgeline, harborpoint, meadowDental, atlasPackaging, cobaltHealth, loomworks, pier8Logistics, unionSquare, meridianPortfolio, summitContinuation, signalFleet, redwoodMerger, beaconAnalytics, sunfieldSolar, baybridgeDistribution, ironwoodFreight, lakesideAuto, cedarFundV, patchbayDebt];
 
 export function getCase(id: string): LabCase | undefined {
   return CASES.find((c) => c.id === id);

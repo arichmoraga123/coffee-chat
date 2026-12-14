@@ -696,3 +696,23 @@ def cedar_v(c=75.0, g=1.8, fee=0.02, accel=1.0, drought=0, iy=4, life=9, hold=5,
 
 print("cedar V base", cedar_v(), "\ncedar V pitch tvpi", cedar_v(g=2.6)["tvpi"], "downside max call", cedar_v(accel=1.6, drought=2)["max_call"])
 print("cedar V event $75M", cedar_v(accel=1.6, drought=2), "\n$44M gap", cedar_v(c=44, accel=1.6, drought=2)["gap"], "$50M@1.75%", cedar_v(c=50, fee=0.0175, accel=1.6, drought=2)["gap"], "gross all deals", 828 / 460)
+
+# ---------- Patchbay runway extension (venture term loan: IO then straight-line amortization; default at covenant breach before the round) ----------
+def pb_debt(loan=2.0, bridge=0.0, io=6, raise_m=8, g=-0.01, cash0=1.6, burn=0.24, rate=0.12, amort=24, cov=0.5, rec=0.6, months=24):
+    cash, debt, pay, breach, flows = cash0 + bridge + loan, loan, 0.0, None, [-loan]
+    before = None
+    for m in range(1, months + 1):
+        if m == io + 1: pay = debt / amort
+        intr = rate / 12 * debt; prin = min(debt, pay) if m > io else 0.0
+        cash += -burn * (1 + g) ** (m - 1) - intr - prin + (10.0 if m == raise_m else 0.0)
+        debt -= prin
+        if m == raise_m - 1: before = cash
+        if breach is None and cash < cov: breach = m; breach_debt = debt
+        flows.append(intr + prin)
+    if breach is not None and breach < raise_m:
+        flows = flows[:breach] + [rec * breach_debt]
+    else:
+        flows[-1] += debt
+    return dict(cash_before=before, breach=breach, moic=sum(flows[1:]) / loan, use1=burn + rate / 12 * loan, dil=(0.1 * loan / 1.15625) / (12.973 + 0.1 * loan / 1.15625), irr_m=irr(flows))
+
+print("patchbay debt proposal", pb_debt(), "\nslip", pb_debt(raise_m=14), "\nbridge 1.0 / 1.5 / IO 12, slip", pb_debt(loan=1.5, bridge=1, io=12, raise_m=14), "\nno bridge 1.5 IO12 slip", pb_debt(loan=1.5, io=12, raise_m=14)["cash_before"], "annualized", (1.01) ** 12 - 1)

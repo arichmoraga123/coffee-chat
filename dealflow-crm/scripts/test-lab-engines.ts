@@ -347,6 +347,8 @@ const summitStress: Inputs = { ...summitSeller, ebitda1: 18, growth: 0.02, capex
   eq("VD month 11 cash 2.07", cash[10], 2.07, 1e-9);
   eq("VD month 12 cash 1.44", cash[11], 1.44, 1e-9);
   eq("VD breach month 12", mv(r, "breachMonth"), 12);
+  const rb = ventureDebtEngine.compute({ cash0: 6, equityBridge: 1, draw1: 3, burn: 0.6, rate: 0.12, minCash: 1.5, ioMonths: 12, months: 14 });
+  eq("VD insider bridge adds to opening cash", rb.schedule.rows.find((x) => x.key === "cash")!.values[10]!, 3.07, 1e-9);
 }
 
 /* ───── Real estate credit ───── */
