@@ -716,3 +716,13 @@ def pb_debt(loan=2.0, bridge=0.0, io=6, raise_m=8, g=-0.01, cash0=1.6, burn=0.24
     return dict(cash_before=before, breach=breach, moic=sum(flows[1:]) / loan, use1=burn + rate / 12 * loan, dil=(0.1 * loan / 1.15625) / (12.973 + 0.1 * loan / 1.15625), irr_m=irr(flows))
 
 print("patchbay debt proposal", pb_debt(), "\nslip", pb_debt(raise_m=14), "\nbridge 1.0 / 1.5 / IO 12, slip", pb_debt(loan=1.5, bridge=1, io=12, raise_m=14), "\nno bridge 1.5 IO12 slip", pb_debt(loan=1.5, io=12, raise_m=14)["cash_before"], "annualized", (1.01) ** 12 - 1)
+
+# ---------- Pier 8 bridge (min of LTV / debt yield / DSCR; perm takeout on stabilized NOI; paydown = funded − takeout) ----------
+def p8b(funded=43.0, noi=3.08, value=57.0, stab_noi=3.58, cap=0.0575):
+    asis = min(0.70 * value, noi / 0.08, noi / (1.10 * 0.0725))
+    sv = stab_noi / cap
+    take = min(0.60 * sv, stab_noi / 0.08, stab_noi / (1.25 * 0.065))
+    return dict(asis=asis, take=take, paydown=max(0.0, funded - take), ltv=funded / value)
+
+m = [-(43 * 0.99)] + [0.0725 / 12 * 43] * 23 + [0.0725 / 12 * 43 + 43]
+print("pier8 bridge request", p8b(), "\nsponsor marks takeout", p8b(stab_noi=3.905)["take"], "\nafter event: request", p8b(stab_noi=3.48)["paydown"], "$38.5M", p8b(38.5, stab_noi=3.48)["paydown"], "$36.25M", p8b(36.25, stab_noi=3.48), "\nlender IRR", (1 + irr(m)) ** 12 - 1)
