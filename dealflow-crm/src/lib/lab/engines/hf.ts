@@ -10,6 +10,7 @@ import { get, metric } from "./common";
  * Scenario probabilities must sum to 100%; expected P&L is shown separately from the tail loss.
  */
 export type HfScenario = { id: string; label: string; months: number; hedgeReturn?: number };
+/** Optional case data: `breakScenario` (1-based) names the scenario whose price is the deal-break price when no `breakPrice` input is set. */
 
 export const SIDE = { none: 0, long: 1, short: -1, pair: 2 } as const;
 
@@ -68,7 +69,8 @@ export const hfEngine: EngineDef = {
     const stressRet = m.notional > 0 && m.worst ? m.worst.total / m.notional : 0;
     const maxWeight = stressRet < 0 ? limit / -stressRet : null;
     const deal = get(i, "dealPrice");
-    const brk = get(i, "breakPrice");
+    const bk = (data as { breakScenario?: number } | undefined)?.breakScenario;
+    const brk = get(i, "breakPrice") || (typeof bk === "number" ? get(i, `px${bk}`) : 0);
     const implied = deal > 0 ? mergerBreakEven(m.entry, deal, brk) : null;
     const stop = get(i, "stopPrice");
     const stopLoss = stop > 0 ? positionPnl(m.side === 2 ? 1 : m.side, m.notional, m.entry, stop) : null;

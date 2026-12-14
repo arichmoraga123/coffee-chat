@@ -555,3 +555,14 @@ def sf(w=0.05, b=0.08, px=(33, 54, 78), p=(0.4, 0.35, 0.25), months=(9, 12, 6), 
 print("signal fleet 5% 8%", sf(), "5% 0.5%", sf(b=0.005))
 print("signal fleet 3%", sf(w=0.03), "2.75%", sf(w=0.0275), "downside", sf(px=(33, 54, 84), p=(0.25, 0.35, 0.4)))
 print("signal fleet DSO", 205 / 180 * 91, "carry", 25 * 0.08, "event pnl", -25 * (72 / 60 - 1), "min weight", 0.002 / 0.078)
+
+# ---------- Redwood Merger (cash merger arb, long target, net carry = dividends − financing per scenario months) ----------
+def rw(w=0.05, brk=33.5, p=(0.85, 0.07, 0.08), entry=46.5, months=(4, 12, 6), nav=500.0):
+    N = w * nav
+    pnl = [N * (x / entry - 1) + (0.02 - 0.05) * N * m / 12 for x, m in zip((50, 50, brk), months)]
+    exp = sum(pi * v for pi, v in zip(p, pnl))
+    return exp / nav, -min(0, min(pnl)) / nav, 0.01 / (-min(pnl) / N), (entry - brk) / (50 - brk)
+
+print("redwood 5% $33.50", rw(), "$38", rw(brk=38))
+print("redwood downside", rw(p=(0.7, 0.15, 0.15))[0], "3%", rw(w=0.03)[:2], "min weight", 0.001 / (rw()[0] / 0.05 * 500 / 500 / 1) * 0.05 / 0.05 if False else 0.001 / (rw()[0] / 0.05))
+print("redwood annualized", 3.5 / 46.5 * 3, "event pnl", 25 * (44 / 46.5 - 1), "implied at 44", (44 - 33.5) / 16.5)
