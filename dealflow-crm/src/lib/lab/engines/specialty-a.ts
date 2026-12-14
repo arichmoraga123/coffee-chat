@@ -205,7 +205,8 @@ export const infraEngine: EngineDef = {
 
 /* ───────────── Asset-based lending ───────────── */
 
-export type ArLine = { customer: string; current: number; d31: number; d61: number; d91: number; affiliate?: boolean };
+/** `pool` marks an aggregate of many small accounts: it is aged like any line but exempt from the single-customer concentration cap. */
+export type ArLine = { customer: string; current: number; d31: number; d61: number; d91: number; affiliate?: boolean; pool?: boolean };
 
 export function borrowingBase(i: Inputs, ar: ArLine[], inventory: number) {
   const crossAge = get(i, "crossAge", 0.5);
@@ -216,9 +217,10 @@ export function borrowingBase(i: Inputs, ar: ArLine[], inventory: number) {
     return { ...l, total, crossAged, ineligible, eligible: total - ineligible };
   });
   // A large invoice made ineligible comes off the customer that owns it (the largest account in these cases).
-  const excluded = Math.min(get(i, "excludedInvoice"), lines.reduce((m, l) => Math.max(m, l.eligible), 0));
+  const named = lines.filter((l) => !l.pool);
+  const excluded = Math.min(get(i, "excludedInvoice"), (named.length ? named : lines).reduce((m, l) => Math.max(m, l.eligible), 0));
   if (excluded > 0) {
-    const top = lines.reduce((a, l) => (l.eligible > a.eligible ? l : a));
+    const top = (named.length ? named : lines).reduce((a, l) => (l.eligible > a.eligible ? l : a));
     top.eligible -= excluded;
     top.ineligible += excluded;
   }
@@ -226,7 +228,7 @@ export function borrowingBase(i: Inputs, ar: ArLine[], inventory: number) {
   // Concentration: no customer counts above cap × total eligible.
   const cap = get(i, "concentrationCap", 1);
   let conc = 0;
-  for (const l of lines) conc += Math.max(0, l.eligible - cap * gross);
+  for (const l of lines) if (!l.pool) conc += Math.max(0, l.eligible - cap * gross);
   const eligibleAr = gross - conc;
   const arAvail = get(i, "arAdvance") * eligibleAr;
   const invAvail = Math.min(get(i, "invAdvance") * inventory, get(i, "invCap") > 0 ? get(i, "invCap") : Infinity);

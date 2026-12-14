@@ -614,3 +614,24 @@ def sunfield(loan=164.0, cf=0.225, delay=0, merchant=32.0, tenor=18, target=1.3,
 
 print("sunfield p90", sunfield(), "\nsunfield p50", sunfield(cf=0.245), "\nsunfield downside", sunfield(cf=0.205, merchant=25)["min_dscr"])
 print("sunfield event 164", sunfield(delay=24), "\nsunfield event 150.875", sunfield(loan=150.875, delay=24)["min_dscr"], "max loan after delay", 1.3 * sunfield(delay=24)["capacity"] / 1.2)
+
+# ---------- Baybridge Distribution (borrowing base: aging, cross-aging, affiliate, concentration on named customers) ----------
+bb_ar = [("Coastal", 12, 3.5, 1, 0.5, False), ("Metro", 5, 1.5, 0.5, 0, False), ("Pinecrest", 3, 1, 0.5, 0.3, False), ("Harbor", 1, 0.5, 0.5, 2.5, False), ("Logistics", 2, 0.5, 0, 0, True), ("Other", 6, 2, 1, 0.7, "pool")]
+def bb(cap=0.25, adv=0.85, inva=0.5, invcap=8, res=1.5, commit=40, drawn=26, excl=0, hair=0.2, inv=24):
+    el = []
+    for n, c, a, b, d, aff in bb_ar:
+        tot = c + a + b + d
+        x = 0 if aff is True or d / tot > 0.5 else tot - d
+        el.append([n, x, aff == "pool"])
+    if excl:
+        top = max([q for q in el if not q[2]], key=lambda e: e[1]); top[1] -= min(excl, top[1])
+    g = sum(e[1] for e in el)
+    conc = sum(max(0, e[1] - cap * g) for e in el if not e[2])
+    e = g - conc
+    invav = min(inva * inv * (1 - hair), invcap if invcap > 0 else 1e9)
+    base = adv * e + invav - res
+    av = min(base, commit)
+    return dict(gross=g, conc=conc, elig=e, invav=invav, base=base, avail=av, rem=av - drawn)
+P = dict(cap=0.25, adv=0.9, inva=0.6, invcap=0, res=0.5, drawn=37)
+print("baybridge standard", bb(), "\nbaybridge borrower", bb(**P)["rem"], "no cap", bb(**{**P, "cap": 1})["rem"], "downside", bb(**P, hair=0.4)["rem"])
+print("baybridge event borrower", bb(**P, excl=9)["rem"], "standard $26M", bb(excl=9)["rem"])
