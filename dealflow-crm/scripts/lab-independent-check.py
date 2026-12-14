@@ -677,3 +677,22 @@ def abs_deal(cdr=0.08, sev=0.55, s_pct=0.78, m_pct=0.14, trig=1.12, mc=0.085, po
 
 print("lakeside base", abs_deal(), "\nlakeside banker cnl", abs_deal(cdr=0.04)["cnl"], "downside cnl", abs_deal(cdr=0.12, sev=0.6)["cnl"])
 print("lakeside spike", abs_deal(cdr=0.14, sev=0.6), "\nlakeside spike 12%", abs_deal(cdr=0.14, sev=0.6, m_pct=0.12)["mezz_loss"], "12.5%", abs_deal(cdr=0.14, sev=0.6, m_pct=0.125)["mezz_loss"])
+
+# ---------- Cedar Fund V (LP commitment: fees from commitment, front-loaded calls, vintage exits at gross, carry on gains) ----------
+def cedar_v(c=75.0, g=1.8, fee=0.02, accel=1.0, drought=0, iy=4, life=9, hold=5, carry=0.2, liq=18.0):
+    investable = c - fee * c * iy - fee / 2 * c * (life - iy)
+    w = [accel ** (iy - 1 - k) for k in range(iy)]
+    inv = [investable * x / sum(w) for x in w]
+    years = life + drought
+    calls = [(inv[t] if t < iy else 0) + (fee * c if t < iy else fee / 2 * c if t < life else 0) for t in range(years)]
+    dists = [0.0] * years
+    for k, x in enumerate(inv):
+        y = k + hold + drought  # vintage k (year k+1) exits in year k+1+hold+drought
+        if y < years: dists[y] += x * g - carry * x * (g - 1)
+    net = [d - cl for d, cl in zip(dists, calls)]
+    cum, trough = 0.0, 0.0
+    for x in net: cum += x; trough = min(trough, cum)
+    return dict(tvpi=sum(dists) / sum(calls), irr=irr(net), max_call=max(calls), gap=max(0.0, max(-x for x in net) - liq), trough=trough)
+
+print("cedar V base", cedar_v(), "\ncedar V pitch tvpi", cedar_v(g=2.6)["tvpi"], "downside max call", cedar_v(accel=1.6, drought=2)["max_call"])
+print("cedar V event $75M", cedar_v(accel=1.6, drought=2), "\n$44M gap", cedar_v(c=44, accel=1.6, drought=2)["gap"], "$50M@1.75%", cedar_v(c=50, fee=0.0175, accel=1.6, drought=2)["gap"], "gross all deals", 828 / 460)

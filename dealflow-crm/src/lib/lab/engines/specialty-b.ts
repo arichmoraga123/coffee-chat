@@ -192,12 +192,16 @@ export const fundEngine: EngineDef = {
       invested.push(inv);
       const fees = t <= invYears ? fee * C : t <= life ? (fee / 2) * C : 0;
       const call = inv + fees;
-      // Each vintage of investment exits after holdYears (+ drought delay) at the gross multiple; carry on the gain.
+      // Each year's investments compound for holdYears, then sit flat through any distribution drought, and exit
+      // at the gross multiple. Carry is charged deal by deal on the gain (no hurdle in this teaching model).
       const exitIdx = t - holdYears - drought - 1;
       const exitInv = exitIdx >= 0 && exitIdx < invested.length ? invested[exitIdx] : 0;
-      const grossOut = exitInv * Math.pow(1 + growth, holdYears + drought);
+      const grossOut = exitInv * gross;
       const dist = grossOut - carry * Math.max(0, grossOut - exitInv);
-      nav = nav * (1 + growth) + inv - grossOut;
+      nav = invested.reduce((sum, v, k) => {
+        const age = t - (k + 1);
+        return age < holdYears + drought ? sum + v * Math.pow(1 + growth, Math.min(age, holdYears)) : sum;
+      }, 0);
       cumCalled += call;
       cumDist += dist;
       cumNet += dist - call;
