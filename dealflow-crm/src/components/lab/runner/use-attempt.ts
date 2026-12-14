@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Action } from "@/lib/lab/attempt-logic";
 import type { AttemptGrading, AttemptState, DiligenceResponse } from "@/lib/lab/types";
 import type { PublicAttempt } from "@/lib/lab/server";
+import { mergeState } from "@/lib/lab/merge";
 
 export type SaveStatus = "saved" | "dirty" | "saving" | "error" | "conflict" | "expired" | "readonly";
 
@@ -24,7 +25,8 @@ function newWriter() {
  * Attempt state on the client: debounced autosave with optimistic concurrency (rev), and a single queue so a
  * graded action never races a save. A stale tab gets a conflict prompt instead of overwriting newer work.
  */
-export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
+export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked, opts: { team?: boolean } = {}) {
+  const team = Boolean(opts.team);
   const [state, setStateRaw] = useState<AttemptState>(initial.state);
   const [grading, setGrading] = useState<AttemptGrading>(initial.grading);
   const [status, setStatus] = useState(initial.status);
@@ -36,6 +38,8 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
   const writer = useRef<string>("");
   const latest = useRef(state);
   const dirty = useRef(false);
+  // Team mode: the last state synced with the server, the common ancestor for three-way merges.
+  const base = useRef<AttemptState>(initial.state);
   const timer = useRef<number | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const readonly = status === "submitted";
@@ -46,20 +50,35 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
     if (!writer.current) writer.current = newWriter();
   }, []);
 
+  const doSaveRef = useRef<null | (() => Promise<boolean>)>(null);
+  /** Take a newer server copy. With `merge`, keep this client's unsaved edits on top of it. */
+  const adoptServer = useCallback((a: PublicAttempt, merge: boolean) => {
+    const next = merge ? mergeState(base.current, latest.current, a.state) : a.state;
+    // Server-owned fields always come from the server.
+    const merged = { ...next, event: a.state.event, linkedFrom: a.state.linkedFrom };
+    rev.current = a.rev;
+    base.current = a.state;
+    latest.current = merged;
+    setStateRaw(merged);
+    setGrading(a.grading);
+  }, []);
+
   const doSave = useCallback(
     async (force = false): Promise<boolean> => {
       if (!dirty.current || readonlyRef.current) return true;
       dirty.current = false;
       setSave("saving");
       try {
+        const sent = latest.current;
         const res = await fetch(`/api/lab/attempts/${initial.id}`, {
           method: "PATCH",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ rev: rev.current, state: latest.current, writer: writer.current || "tab", force }),
+          body: JSON.stringify({ rev: rev.current, state: sent, writer: writer.current || "tab", force }),
         });
         const body = (await res.json().catch(() => ({}))) as { rev?: number; attempt?: PublicAttempt; sameTab?: boolean; expired?: boolean };
         if (res.ok && typeof body.rev === "number") {
           rev.current = body.rev;
+          base.current = sent;
           setSave(dirty.current ? "dirty" : "saved");
           setSavedAt(new Date().toISOString());
           return true;
@@ -79,6 +98,13 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
             setSave("readonly");
             return false;
           }
+          if (team) {
+            // A teammate saved first: merge their work with ours and save the result, no prompt.
+            adoptServer(body.attempt, true);
+            dirty.current = true;
+            setSave("dirty");
+            return doSaveRef.current ? doSaveRef.current() : false;
+          }
           setConflict({ attempt: body.attempt, sameTab: Boolean(body.sameTab) });
           setSave("conflict");
           return false;
@@ -96,8 +122,11 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
         return false;
       }
     },
-    [initial.id],
+    [initial.id, team, adoptServer],
   );
+  useEffect(() => {
+    doSaveRef.current = () => doSave();
+  }, [doSave]);
 
   const enqueue = useCallback(<T,>(fn: () => Promise<T>): Promise<T> => {
     const next = queue.current.then(fn, fn);
@@ -171,6 +200,7 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
             latest.current = next;
             return next;
           });
+          base.current = { ...base.current, ...patch };
         }
         if (action.type === "submit") {
           readonlyRef.current = true;
@@ -191,6 +221,35 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
         return body;
       }),
     [doSave, enqueue, initial.id],
+  );
+
+  /**
+   * Fetch the server copy if it's newer (a teammate's save, or a classmate's reply to an offer). Unsaved local edits
+   * are merged on top in team mode and kept otherwise.
+   */
+  const pull = useCallback(
+    () =>
+      enqueue(async () => {
+        const res = await fetch(`/api/lab/attempts/${initial.id}`, { cache: "no-store" });
+        if (!res.ok) return false;
+        const body = (await res.json().catch(() => null)) as { attempt?: PublicAttempt; unlocked?: Unlocked | null } | null;
+        const a = body?.attempt;
+        if (!a || a.rev <= rev.current) return false;
+        if (a.status === "submitted" && !readonlyRef.current) {
+          // Submitted by a teammate: reload to show the debrief.
+          window.location.reload();
+          return true;
+        }
+        if (team || !dirty.current) adoptServer(a, team && dirty.current);
+        else {
+          // Solo with unsaved edits: take the server's grading (e.g. a negotiation reply) and keep local state.
+          rev.current = a.rev;
+          setGrading(a.grading);
+        }
+        if (body?.unlocked) setUnlocked(body.unlocked);
+        return true;
+      }),
+    [adoptServer, enqueue, initial.id, team],
   );
 
   const resolveConflict = useCallback(
@@ -217,7 +276,7 @@ export function useAttempt(initial: PublicAttempt, initialUnlocked: Unlocked) {
     [conflict, doSave, enqueue],
   );
 
-  return { state, setState, grading, status, readonly, unlocked, save, savedAt, flush, act, conflict, resolveConflict, retrySave: flush };
+  return { state, setState, grading, status, readonly, unlocked, save, savedAt, flush, act, conflict, resolveConflict, retrySave: flush, pull, getRev: () => rev.current };
 }
 
 export type AttemptApi = ReturnType<typeof useAttempt>;

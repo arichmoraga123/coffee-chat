@@ -28,7 +28,11 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
   const down = useScenarioResult(downsideLocked ? "base" : "downside");
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
-  const [lastCounter, setLastCounter] = useState<Inputs | null>(null);
+  // The latest counter on record (from the scripted counterparty or a classmate's later reply), until dismissed.
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const lastNeg = api.grading.negotiation.at(-1);
+  const lastCounter: Inputs | null = lastNeg?.outcome === "counter" && lastNeg.counter && dismissed !== lastNeg.at ? lastNeg.counter : null;
+  const dismissCounter = () => setDismissed(lastNeg?.at ?? null);
   const specs = c.counterparty.terms.map((k) => c.inputs.find((i) => i.key === k)).filter(Boolean) as typeof c.inputs;
   const cps = c.checkpoints.filter((x) => x.stage === "terms");
   const termsOnly = useMemo(() => Object.fromEntries(Object.entries(s.terms).filter(([k]) => c.inputs.some((i) => i.key === k && i.kind !== "operating"))), [s.terms, c.inputs]);
@@ -43,7 +47,6 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
     const r = await api.act({ type: "negotiate", terms: termsOnly });
     setBusy(false);
     if (r.error) return toast.error(r.error);
-    setLastCounter((r.counter as Inputs | null) ?? null);
   }
   async function freeze() {
     if (!s.decision) return toast.error("Choose your decision first.");
@@ -56,6 +59,7 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
     goTo("event");
   }
   const neg = api.grading.negotiation;
+  const pending = neg.at(-1)?.outcome === "pending";
   return (
     <div className="space-y-4">
       {frozen ? (
@@ -71,8 +75,8 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
             ))}
           </div>
           {!frozen && !api.readonly ? (
-            <Button className="mt-3 w-full" variant="secondary" onClick={propose} disabled={busy}>
-              <Handshake className="h-4 w-4" /> Propose to {c.counterparty.name.split(" (")[0]}
+            <Button className="mt-3 w-full" variant="secondary" onClick={propose} disabled={busy || pending}>
+              <Handshake className="h-4 w-4" /> {pending ? `Waiting for ${c.counterparty.name.split(" (")[0]} to reply…` : `Propose to ${c.counterparty.name.split(" (")[0]}`}
             </Button>
           ) : null}
         </Card>
@@ -101,7 +105,7 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
             {neg.map((n, i) => (
               <li key={i} className="rounded border border-border p-2 text-[13px]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={n.outcome === "accept" ? "success" : n.outcome === "counter" ? "warn" : "danger"}>{n.outcome === "accept" ? "Accepted" : n.outcome === "counter" ? "Counter" : "Rejected"}</Badge>
+                  <Badge tone={n.outcome === "accept" ? "success" : n.outcome === "counter" ? "warn" : n.outcome === "pending" ? "info" : "danger"}>{n.outcome === "accept" ? "Accepted" : n.outcome === "counter" ? "Counter" : n.outcome === "pending" ? "Waiting for reply" : "Rejected"}</Badge>
                   <span className="text-ink-3">Round {i + 1}</span>
                 </div>
                 <p className="mt-1 text-ink">{n.message}</p>
@@ -140,10 +144,10 @@ export function TermsStage({ goTo }: { goTo: (s: Stage) => void }) {
               </div>
               <TestsStrip result={counterResult} />
               <div className="flex gap-2">
-                <Button size="sm" variant="primary" onClick={() => { api.setState((st) => ({ ...st, terms: { ...st.terms, ...lastCounter } })); setLastCounter(null); }}>
+                <Button size="sm" variant="primary" onClick={() => { api.setState((st) => ({ ...st, terms: { ...st.terms, ...lastCounter } })); dismissCounter(); }}>
                   Accept counter into my terms
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => setLastCounter(null)}>
+                <Button size="sm" variant="ghost" onClick={() => dismissCounter()}>
                   Keep mine
                 </Button>
               </div>

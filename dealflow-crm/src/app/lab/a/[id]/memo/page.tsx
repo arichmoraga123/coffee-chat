@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { requireUserId } from "@/lib/auth";
 import { getCase } from "@/lib/lab/cases";
-import { labAccess, loadOwnAttempt } from "@/lib/lab/server";
+import { labAccess } from "@/lib/lab/server";
+import { loadAccessibleAttempt } from "@/lib/lab/rooms-server";
 import { scenarioResults } from "@/lib/lab/attempt-logic";
 import { findMetric, runTests } from "@/lib/lab/runtime";
 import { fmt } from "@/lib/lab/format";
@@ -13,7 +14,7 @@ export const metadata = { title: "Investment memo" };
 export default async function LabMemoPage({ params }: { params: Promise<{ id: string }> }) {
   const userId = await requireUserId();
   if (!(await labAccess(userId))) notFound();
-  const a = await loadOwnAttempt(userId, (await params).id);
+  const a = await loadAccessibleAttempt(userId, (await params).id);
   if (!a) notFound();
   const c = getCase(a.caseId);
   if (!c) notFound();

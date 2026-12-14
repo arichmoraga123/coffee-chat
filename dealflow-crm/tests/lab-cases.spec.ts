@@ -102,7 +102,7 @@ for (const c of CASES.filter((x) => x.id !== "summit-lender")) {
 test("Library: track and specialty filters", async ({ page }) => {
   await login(page);
   await page.goto("/lab");
-  const cards = page.locator("ul.grid > li");
+  const cards = page.getByRole("list", { name: "Cases" }).locator("> li");
   await expect(cards).toHaveCount(CASES.length);
   await page.getByLabel("Track").selectOption("private_credit");
   await expect(cards).toHaveCount(CASES.filter((c) => c.track === "private_credit").length);

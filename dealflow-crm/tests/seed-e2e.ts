@@ -11,6 +11,8 @@ import * as XLSX from "xlsx";
 import type { Walkthrough } from "../src/lib/walkthroughs";
 
 export const E2E_USER = { email: "e2e@prospect.test", password: "e2e-password-123", name: "Test Student" };
+/** A classmate for the two-player deal-room tests. */
+export const E2E_PEER = { email: "peer@prospect.test", password: "peer-password-123", name: "Pat Peer" };
 const KEY = "PEB_00_TVM_IRR_MOIC";
 
 function buildWorkbook(w: Walkthrough): Buffer {
@@ -80,6 +82,11 @@ async function main() {
   });
   // An admin who is also an officer of a test club (for the openings upload tests).
   await prisma.user.update({ where: { id: user.id }, data: { role: "ADMIN" } });
+  await prisma.user.upsert({
+    where: { email: E2E_PEER.email },
+    update: { passwordHash: await hash(E2E_PEER.password, 10), accountActive: true, role: "ADMIN" },
+    create: { email: E2E_PEER.email, name: E2E_PEER.name, passwordHash: await hash(E2E_PEER.password, 10), onboardingDone: true, classYear: 2028, careerTracks: ["Private Equity"], role: "ADMIN" },
+  });
   const school = await prisma.school.upsert({ where: { id: "e2e-school" }, update: {}, create: { id: "e2e-school", name: "Michigan State University", shortName: "MSU", domain: "msu.edu" } as never });
   const club = await prisma.club.upsert({ where: { id: "e2e-club" }, update: {}, create: { id: "e2e-club", name: "PE@Broad", type: "finance", schoolId: school.id } as never });
   await prisma.clubMember.upsert({ where: { clubId_userId: { clubId: club.id, userId: user.id } }, update: { role: "officer", active: true }, create: { clubId: club.id, userId: user.id, role: "officer" } });

@@ -94,6 +94,9 @@ model User {
   fitAnswers                FitAnswer[]
   groupFinderResults        GroupFinderResult[]
   labAttempts               LabAttempt[]
+  labRoomsHosted            LabRoom[]
+  labRoomMembers            LabRoomMember[]
+  labRoomMessages           LabRoomMessage[]
   workbookProgress          WorkbookProgress[]
   clubPostProgress          ClubPostProgress[]
   clubJoinRequests          ClubJoinRequest[]
@@ -1676,4 +1679,54 @@ model LabAttempt {
 
   @@index([userId, caseId, status])
   @@index([userId, updatedAt])
+}
+
+/// A multiplayer deal room: a shared team attempt, a duel, a syndicate of linked seats, or a seat vs. a human counterparty.
+model LabRoom {
+  id        String           @id @default(cuid())
+  code      String           @unique
+  kind      String
+  caseId    String
+  mode      String
+  hostId    String
+  status    String           @default("open")
+  attemptId String?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  host      User             @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  members   LabRoomMember[]
+  messages  LabRoomMessage[]
+
+  @@index([hostId, createdAt])
+}
+
+model LabRoomMember {
+  id         String   @id @default(cuid())
+  roomId     String
+  userId     String
+  role       String
+  caseId     String
+  attemptId  String?
+  joinedAt   DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  room       LabRoom  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([userId, joinedAt])
+  @@index([attemptId])
+}
+
+model LabRoomMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  userId    String
+  kind      String
+  text      String
+  data      Json?
+  createdAt DateTime @default(now())
+  room      LabRoom  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
 }

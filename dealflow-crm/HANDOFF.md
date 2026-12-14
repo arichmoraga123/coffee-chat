@@ -190,5 +190,9 @@ Round 4 adds one more: `prisma/migrations/20261105120000_fit_and_group_finder/mi
 2. Deploy. The Lab is admin-only until you set `LAB_ENABLED=true` in Vercel.
 3. Try a case as an admin, then set `LAB_ENABLED=true` to open it to students.
 
+## Owner's to-do for round 6 (Lab deal rooms)
+1. Run `prisma/migrations/20261215120000_lab_rooms/migration.sql` in Neon **before** deploying (idempotent; adds LabRoom, LabRoomMember, LabRoomMessage).
+2. Deploy. Rooms follow the Lab flag (admin-only until `LAB_ENABLED=true`).
+
 ## Next up (not started)
 Nothing queued. Round 3 (Parts A, B, C) is built.

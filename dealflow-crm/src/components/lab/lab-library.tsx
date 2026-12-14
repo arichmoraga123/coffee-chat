@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { Clock, Dices, Dumbbell, Search, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/page-header";
+import { JoinRoom } from "./room/start-room";
+import { KIND_LABEL } from "./room/room-shared";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -37,7 +39,9 @@ type Recent = { id: string; caseId: string; title: string; seat: string; mode: s
 
 const DIFF = { 1: "Intro", 2: "Core", 3: "Advanced" } as const;
 
-export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; progress: SkillProgress[]; recent: Recent[] }) {
+export type RoomCard = { id: string; code: string; kind: string; caseTitle: string; seat: string; members: number };
+
+export function LabLibrary({ cards, progress, recent, rooms = [] }: { cards: CaseCard[]; progress: SkillProgress[]; recent: Recent[]; rooms?: RoomCard[] }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [track, setTrack] = useState<string>("all");
@@ -83,6 +87,32 @@ export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; pro
           </div>
         }
       />
+
+      <Card title="Deal rooms">
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="max-w-sm space-y-1">
+            <p className="text-[13px] text-ink-2">Work a deal with classmates: share one model, race on the same case, take different seats on one company, or play the counterparty. Open a room from any case page, or join with a code.</p>
+            <JoinRoom />
+          </div>
+          {rooms.length ? (
+            <ul className="grid flex-1 gap-2 md:grid-cols-2" aria-label="Your deal rooms">
+              {rooms.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/lab/room/${r.id}`} className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 hover:border-border-strong">
+                    <span>
+                      <span className="block text-[14px] font-medium text-ink">{r.caseTitle}</span>
+                      <span className="text-[12px] text-ink-3">
+                        {KIND_LABEL[r.kind] ?? r.kind} · {r.seat} · {r.members} in · {r.code}
+                      </span>
+                    </span>
+                    <span className="text-[13px] text-accent">Enter →</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </Card>
 
       {recent.some((r) => r.status === "active") ? (
         <Card title="Pick up where you left off">
@@ -155,7 +185,7 @@ export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; pro
             </select>
           </div>
           {shown.length ? (
-            <ul className="grid gap-3 md:grid-cols-2">
+            <ul className="grid gap-3 md:grid-cols-2" aria-label="Cases">
               {shown.map((c) => (
                 <li key={c.id}>
                   <Link href={`/lab/${c.id}`} className="flex h-full flex-col gap-2 rounded-[var(--radius-lg)] border border-border bg-surface p-4 transition-colors hover:border-border-strong">

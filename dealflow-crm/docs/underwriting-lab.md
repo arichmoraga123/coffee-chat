@@ -75,6 +75,21 @@ Linked cases share one set of facts and never show a later outcome to an earlier
    - `python3 scripts/lab-independent-check.py`
    - `npx playwright test tests/lab-cases.spec.ts -g "<Title>" --trace off`
 
+## Deal rooms (multiplayer)
+
+Students open a room from any case page ("Play with classmates") and share a 6-character code or invite link (`/lab/join/<code>`). Four kinds:
+
+| Kind | Max | How it works |
+|---|---|---|
+| Deal team | 4 | One shared attempt owned by the host. Members' saves are three-way merged (`src/lib/lab/merge.ts`): different fields both survive; on the same field the latest save wins. On submit every member gets a submitted copy, so scores and skill progress count for each of them. |
+| Head-to-head | 4 | Same case, separate attempts. Others' terms stay hidden until you freeze your own; scores stay hidden until you submit. |
+| Syndicate | 4 | Different seats on one company (Summit, Pier 8, Cedar, Patchbay groups in `DEAL_GROUPS`). Each seat has its own attempt; the board shows decisions and terms as they freeze. Linked-outcome rules still apply per seat. |
+| Negotiation | 2 | The seat's "Propose" goes to a classmate playing the counterparty instead of the scripted negotiator. The counterparty sees private limits, a limit check on each offer, and replies Accept / Counter / Reject. They are scored out of 100: limits held (40), deal closed (30), ground kept (30). The seat's grading still runs on the case key. |
+
+Sync is polling every 3 seconds (no websockets, works on Vercel). Room access is membership-checked on every API call; answer keys and unrevealed events stay server-side as before.
+
+Files: `src/lib/lab/rooms.ts` (pure rules and scoring), `src/lib/lab/rooms-server.ts`, `src/app/api/lab/rooms/*`, `src/app/lab/room/[id]`, `src/app/lab/join/[code]`, `src/components/lab/room/*`. Migration: `20261215120000_lab_rooms`.
+
 ## Tests
 
 - `scripts/test-lab-engines.ts`: 180 engine assertions.
@@ -82,3 +97,5 @@ Linked cases share one set of facts and never show a later outcome to an earlier
 - `scripts/lab-independent-check.py`: independent Python re-implementations of each case's key numbers.
 - `tests/lab-cases.spec.ts`: one browser journey per case, from brief to debrief, plus the library filters.
 - `tests/lab-summit.spec.ts`: the detailed Summit lender journey.
+- `scripts/test-lab-rooms.ts`: team merge, room codes and counterparty scoring (hand-worked values).
+- `tests/lab-rooms.spec.ts`: two browser contexts, two students: team sync and chat, a human negotiation with a counter, head-to-head join. Needs the second seeded user (`peer@prospect.test`).

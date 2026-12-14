@@ -5,6 +5,7 @@ import { CASES } from "@/lib/lab/cases";
 import { labAccess } from "@/lib/lab/server";
 import { skillProgress } from "@/lib/lab/progress";
 import type { AttemptGrading } from "@/lib/lab/types";
+import { myRooms } from "@/lib/lab/rooms-server";
 import { LabLibrary, type CaseCard } from "@/components/lab/lab-library";
 
 export const dynamic = "force-dynamic";
@@ -50,5 +51,6 @@ export default async function LabPage() {
     .filter((a) => !a.caseId.startsWith("drill:"))
     .slice(0, 6)
     .map((a) => ({ id: a.id, caseId: a.caseId, title: CASES.find((c) => c.id === a.caseId)?.company ?? a.caseId, seat: CASES.find((c) => c.id === a.caseId)?.seat.label ?? "", mode: a.mode, status: a.status, score: a.totalScore, updatedAt: a.updatedAt.toISOString() }));
-  return <LabLibrary cards={cards} progress={progress} recent={recent} />;
+  const rooms = await myRooms(userId);
+  return <LabLibrary cards={cards} progress={progress} recent={recent} rooms={rooms} />;
 }

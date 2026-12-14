@@ -5,6 +5,7 @@ import { getCase } from "@/lib/lab/cases";
 import { KEYS } from "@/lib/lab/keys";
 import { labAccess } from "@/lib/lab/server";
 import { CaseStart } from "@/components/lab/case-start";
+import { dealGroupFor } from "@/lib/lab/rooms";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Underwriting Lab" };
@@ -25,6 +26,7 @@ export default async function LabCasePage({ params }: { params: Promise<{ caseId
     <CaseStart
       c={{ id: c.id, company: c.company, title: c.title, strategy: c.strategy, seat: c.seat, industry: c.industry, difficulty: c.difficulty, minutes: c.minutes, skills: c.skills, tagline: c.tagline, proposal: c.proposal, asOf: c.asOf, units: c.units, exhibits: c.exhibits.length, checkpoints: c.checkpoints.length }}
       linked={linked ? { id: linked.id, seat: linked.seat.label } : null}
+      rooms={{ counterpartyName: c.counterparty.name, groupLabel: dealGroupFor(c.id)?.label ?? null }}
       attempts={attempts.map((a) => ({ id: a.id, caseId: a.caseId, mode: a.mode, status: a.status, score: a.totalScore, updatedAt: a.updatedAt.toISOString() }))}
     />
   );

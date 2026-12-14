@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { STRATEGY_LABELS, type Seat, type StrategyId } from "@/lib/lab/types";
 import { startAttempt } from "./runner/debrief";
+import { StartRoom } from "./room/start-room";
 
 type Summary = { id: string; company: string; title: string; strategy: StrategyId; seat: Seat; industry: string; difficulty: number; minutes: number; skills: string[]; tagline: string; proposal: string; asOf: string; units: string; exhibits: number; checkpoints: number };
 type Row = { id: string; caseId: string; mode: string; status: string; score: number | null; updatedAt: string };
@@ -23,7 +24,7 @@ const MODES = [
 ] as const;
 const LIMITS = [10, 20, 30, 45, null] as const;
 
-export function CaseStart({ c, linked, attempts }: { c: Summary; linked: { id: string; seat: string } | null; attempts: Row[] }) {
+export function CaseStart({ c, linked, attempts, rooms }: { c: Summary; linked: { id: string; seat: string } | null; attempts: Row[]; rooms: { counterpartyName: string; groupLabel: string | null } }) {
   const router = useRouter();
   const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("guided");
   const [limit, setLimit] = useState<number | null>(30);
@@ -122,6 +123,7 @@ export function CaseStart({ c, linked, attempts }: { c: Summary; linked: { id: s
               ) : null}
             </Card>
           ) : null}
+          <StartRoom caseId={c.id} seatLabel={c.seat.label} counterpartyName={rooms.counterpartyName} hasGroup={Boolean(rooms.groupLabel)} groupLabel={rooms.groupLabel} />
           <Card title="Your attempts">
             {mine.length ? (
               <ul className="space-y-2">

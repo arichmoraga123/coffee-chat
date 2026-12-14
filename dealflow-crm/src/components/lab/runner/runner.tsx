@@ -16,6 +16,7 @@ import { ExhibitTable, LabContext, type LabCtx } from "./shared";
 import { CommitteeStage, EventStage, TermsStage } from "./stages";
 import { useAttempt, type Unlocked } from "./use-attempt";
 import { Workspace } from "./workspace";
+import { RoomBar, type RoomRef } from "../room/room-bar";
 
 const STAGES: { id: Stage; label: string }[] = [
   { id: "brief", label: "Brief" },
@@ -28,8 +29,8 @@ const STAGES: { id: Stage; label: string }[] = [
 ];
 const MODE_LABEL: Record<string, string> = { guided: "Guided", independent: "Independent", interview: "Interview", sandbox: "Sandbox" };
 
-export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, linkedTitle }: { c: LabCase; attempt: PublicAttempt; unlocked: Unlocked; initialDebrief: DebriefData | null; initialScore: AttemptScore | null; linkedTitle: string | null }) {
-  const api = useAttempt(attempt, unlocked);
+export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, linkedTitle, room = null }: { c: LabCase; attempt: PublicAttempt; unlocked: Unlocked; initialDebrief: DebriefData | null; initialScore: AttemptScore | null; linkedTitle: string | null; room?: RoomRef | null }) {
+  const api = useAttempt(attempt, unlocked, { team: room?.kind === "team" });
   const [debrief, setDebrief] = useState<DebriefData | null>(initialDebrief);
   const [score, setScore] = useState<AttemptScore | null>(initialScore);
   const [exhibitModal, setExhibitModal] = useState<{ id: string; row?: string } | null>(null);
@@ -172,6 +173,7 @@ export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, 
               );
             })}
           </nav>
+          {room ? <RoomBar room={room} api={api} /> : null}
         </header>
 
         {expired && !submitted ? (
