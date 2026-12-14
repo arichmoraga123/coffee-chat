@@ -18,6 +18,9 @@ export const growthEngine: EngineDef = {
   compute(i: Inputs): EngineResult {
     const years = Math.max(1, Math.round(get(i, "years", 5)));
     let arr = get(i, "arr0");
+    // Plan ARR ignores the one-off customer shrink. Costs are budgeted on the plan, so revenue a customer takes
+    // away falls straight to free cash flow instead of shrinking the cost base with it.
+    let planArr = arr;
     let newArr = get(i, "newArr");
     let cash = get(i, "cash0") + get(i, "primary");
     const rows: Record<string, number>[] = [];
@@ -28,7 +31,10 @@ export const growthEngine: EngineDef = {
       const expansion = get(i, "expansionPct") * arr;
       const b = arrBridge(arr, churn, contraction, expansion, newArr);
       const margin = get(i, "fcfMargin1") + get(i, "marginStep") * (t - 1);
-      const fcf = ((arr + b.ending) / 2) * margin;
+      const planEnding = planArr * (1 - get(i, "churnPct") - get(i, "contractionPct") + get(i, "expansionPct")) + newArr;
+      const costs = ((planArr + planEnding) / 2) * (1 - margin);
+      const fcf = (arr + b.ending) / 2 - costs;
+      planArr = planEnding;
       cash += fcf;
       minCash = Math.min(minCash, cash);
       rows.push({ t, open: arr, churn, contraction, expansion, newArr, ending: b.ending, grr: b.grr ?? NaN, nrr: b.nrr ?? NaN, fcf, cash, margin, growth: arr > 0 ? b.ending / arr - 1 : NaN });
@@ -61,7 +67,7 @@ export const growthEngine: EngineDef = {
       metric("endingArr", "Ending ARR", "usd_m", "Year 1", y1.ending, "Opening − churn − contraction + expansion + new logos", `${n(y1.ending)}`, "", "", ["newArr"]),
       metric("ruleOf40", "Rule of 40", "pct", "Year 1", ruleOf40, "ARR growth + FCF margin", `${pct(y1.growth)} + ${pct(y1.margin)}`, "Above 40% is strong for growth stage.", "", []),
       metric("cashEfficiency", "Burn multiple", "x", "Year 1", burnY1 > 0 && netNew > 0 ? burnY1 / netNew : null, "Cash burn ÷ net new ARR", `${n(burnY1)} ÷ ${n(netNew)}`, "Below 1x is efficient.", "", [], burnY1 <= 0 ? "Cash-flow positive: no burn." : "Net new ARR is zero or negative."),
-      metric("selfFunding", "Minimum cash balance", "usd_m", "Hold period", minCash, "Lowest year-end cash after primary", `${n(minCash)}`, minCash >= 0 ? "Self-funding with this primary." : "Needs more primary or a lower burn.", "Counting secondary dollars as company cash.", ["primary"]),
+      metric("selfFunding", "Minimum cash balance", "usd_m", "Hold period", minCash, "Lowest year-end cash after primary (costs budgeted on plan ARR)", `${n(minCash)}`, minCash >= 0 ? "Self-funding with this primary." : "Needs more primary or a lower burn.", "Counting secondary dollars as company cash.", ["primary"]),
       metric("ownership", "Fully diluted ownership", "pct", "At close", own, "(Primary shares + secondary shares) ÷ post-money shares", `(${n(primaryShares, 3)} + ${n(secShares, 3)}) ÷ ${n(post, 3)}`, "Secondary buys existing shares: no new cash to the company.", "Adding secondary dollars to post-money.", ["primary", "secondary", "preMoney"]),
       metric("proceeds", "Exit proceeds", "usd_m", `Year ${years}`, proceeds, "Primary: max(1x pref, as-converted) + secondary as-converted", `${n(Math.max(pref, primaryPart))} + ${n(secPart)}`, asConv > pref ? "Converts." : "Preference protects the primary.", "", ["exitMultiple"]),
       metric("moic", "MOIC", "x", "Through exit", moic(flows), "Proceeds ÷ (primary + secondary)", `${n(proceeds)} ÷ ${n(invested)}`, "", "", []),

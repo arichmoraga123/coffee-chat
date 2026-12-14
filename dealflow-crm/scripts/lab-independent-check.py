@@ -566,3 +566,31 @@ def rw(w=0.05, brk=33.5, p=(0.85, 0.07, 0.08), entry=46.5, months=(4, 12, 6), na
 print("redwood 5% $33.50", rw(), "$38", rw(brk=38))
 print("redwood downside", rw(p=(0.7, 0.15, 0.15))[0], "3%", rw(w=0.03)[:2], "min weight", 0.001 / (rw()[0] / 0.05 * 500 / 500 / 1) * 0.05 / 0.05 if False else 0.001 / (rw()[0] / 0.05))
 print("redwood annualized", 3.5 / 46.5 * 3, "event pnl", 25 * (44 / 46.5 - 1), "implied at 44", (44 - 33.5) / 16.5)
+
+# ---------- Beacon Analytics (growth: ARR bridge, costs on plan, primary vs secondary) ----------
+def irr_np(flows):
+    lo, hi = -0.99, 5.0
+    f = lambda r: sum(c / (1 + r) ** t for t, c in enumerate(flows))
+    for _ in range(300):
+        mid = (lo + hi) / 2
+        if f(mid) > 0: lo = mid
+        else: hi = mid
+    return mid
+
+def beacon(pre=400, prim=20, sec=40, exp=0.12, churn=0.08, contr=0.04, shrink=0, mult=7, years=5):
+    arr = plan = 40.0; new = 10.0; cash = 12 + prim; low = cash; fcf1 = None
+    for t in range(1, years + 1):
+        end = arr * (1 - churn - contr + exp) - (shrink if t == 1 else 0) + new
+        pend = plan * (1 - churn - contr + exp) + new
+        m = -0.25 + 0.10 * (t - 1)
+        fcf = (arr + end) / 2 - (plan + pend) / 2 * (1 - m)
+        if t == 1: fcf1, net1 = fcf, end - arr
+        cash += fcf; low = min(low, cash); arr, plan = end, pend; new *= 1.1
+    px = pre / 100; ps = prim / px; ss = sec / (px * 0.85); post = 100 + ps
+    eq = arr * mult + cash
+    proceeds = max(prim, ps / post * eq) + ss / post * eq
+    flows = [-(prim + sec)] + [0] * (years - 1) + [proceeds]
+    return dict(low=low, own=(ps + ss) / post, moic=proceeds / (prim + sec), irr=irr_np(flows), burn=-fcf1 / net1)
+
+print("beacon base", beacon(), "\nbeacon mgmt irr", beacon(exp=0.22)["irr"], "downside moic", beacon(churn=0.12, mult=5)["moic"])
+print("beacon event", beacon(shrink=4), "\nbeacon 300 30/30 event", beacon(pre=300, prim=30, sec=30, shrink=4))
