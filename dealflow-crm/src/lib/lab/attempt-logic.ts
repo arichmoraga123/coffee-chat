@@ -23,6 +23,8 @@ import type {
   NumericKey,
 } from "./types";
 import { DIMENSIONS } from "./types";
+import { scoreFlags } from "./cip";
+import { CIP_KEYS, cipDoc } from "./keys/cip";
 
 export type Answer = { value?: number; formula?: string; choice?: string[]; evidence?: string[]; rubric?: number[]; text?: string };
 
@@ -209,7 +211,7 @@ export function applyAction(ctx: Ctx, action: Action): ActionResult {
         if (mode === "interview" && g.diligence.length >= 3) return { ok: false, error: "Interview mode: you've used your three management questions.", status: 400 };
         g.diligence.push(action.requestId);
       }
-      return { ok: true, grading: g, response: { response: resp, remaining: mode === "interview" ? 3 - g.diligence.length : null } };
+      return { ok: true, grading: g, response: { response: { ...resp, doc: cipDoc(c.id, action.requestId) }, remaining: mode === "interview" ? 3 - g.diligence.length : null } };
     }
     case "negotiate": {
       if (g.frozen) return { ok: false, error: "Terms are frozen.", status: 400 };
@@ -342,5 +344,6 @@ export function debrief(c: LabCase, key: CaseKey, state: AttemptState, grading: 
     drills: [...new Set(missed.map((m) => key.drills[m.id]).filter(Boolean))],
     challenges: (grading.challenges ?? []).map((ch) => ({ ...ch, result: grading.challengeResults?.[ch.id] ?? null })),
     event: key.event,
+    deck: CIP_KEYS[c.id] ? scoreFlags(CIP_KEYS[c.id], state.deckFlags ?? []) : null,
   };
 }

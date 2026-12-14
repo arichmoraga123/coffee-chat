@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeftRight, Copy, FileText, RefreshCw } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Copy, FileText, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -120,6 +120,7 @@ export function Debrief({ data, score, linkedTitle }: { data: DebriefData; score
             ))}
           </ul>
         </Card>
+        {data.deck ? <DeckReading deck={data.deck} /> : null}
         <Card title="The discrepancy in the file">
           <p className="text-[14px] font-medium text-ink">{data.discrepancy.title}</p>
           <p className="mt-1 text-[13px] text-ink-2">{data.discrepancy.resolution}</p>
@@ -241,5 +242,50 @@ export function Debrief({ data, score, linkedTitle }: { data: DebriefData; score
         </ul>
       </Card>
     </div>
+  );
+}
+
+/** How the student's flags in the seller deck line up with where the deck contradicts itself. Feedback only, not scored. */
+function DeckReading({ deck }: { deck: NonNullable<DebriefData["deck"]> }) {
+  const { openDeck } = useLab();
+  const seen = new Set<string>();
+  const rows = deck.evidence.filter((e) => (seen.has(e.anchor) ? false : (seen.add(e.anchor), true)));
+  return (
+    <Card title="Reading the seller's deck" action={<Badge tone={deck.found === deck.of ? "success" : deck.found ? "warn" : "danger"}>{deck.found} of {deck.of} found</Badge>}>
+      <p className="text-[13px] text-ink-2">{deck.summary}</p>
+      <p className="mt-2 text-[12px] text-ink-3">
+        You flagged {deck.flags} passage{deck.flags === 1 ? "" : "s"}; {deck.other} didn&apos;t touch the evidence below. Feedback only; it isn&apos;t scored.
+      </p>
+      <ul className="mt-3 space-y-1.5 text-[13px]" aria-label="Where the deck tells on itself">
+        {rows.map((e) => {
+          const found = deck.evidence.some((x) => x.anchor === e.anchor && x.found);
+          return (
+            <li key={e.anchor} className="flex items-start justify-between gap-2">
+              <span className={found ? "text-success" : "text-danger"}>
+                {found ? "✓" : "✗"} <span className="text-ink">&ldquo;{e.anchor}&rdquo;</span>
+              </span>
+              <button type="button" onClick={() => openDeck(e.page)} className="shrink-0 text-[12px] text-accent hover:underline">
+                Page {e.page} ↗
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {deck.redHerrings.length ? (
+        <>
+          <p className="mt-3 text-[12px] font-medium uppercase tracking-wide text-ink-3">Looks aggressive, but holds up</p>
+          <ul className="mt-1 space-y-1 text-[13px]">
+            {deck.redHerrings.map((r) => (
+              <li key={r.item}>
+                <span className="font-medium text-ink">{r.item}.</span> <span className="text-ink-2">{r.why}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <Button className="mt-3" size="sm" variant="secondary" onClick={() => openDeck()}>
+        <BookOpen className="h-3.5 w-3.5" /> Review the deck with answers
+      </Button>
+    </Card>
   );
 }

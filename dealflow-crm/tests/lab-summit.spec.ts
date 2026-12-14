@@ -213,6 +213,11 @@ test("Summit lender: full journey from brief to debrief, then switch seats", asy
   await expect(page.getByText("The discrepancy in the file")).toBeVisible();
   await expect(page.getByText("Checkpoint review")).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: "Submitted" })).toBeVisible();
+  // Deck reading: no flags in this run, so 0 of 3 found; the answer overlay opens on the evidence page.
+  await expect(page.getByText("0 of 3 found")).toBeVisible();
+  await page.getByRole("list", { name: "Where the deck tells on itself" }).getByRole("button", { name: "Page 17 ↗" }).click();
+  await expect(page.getByLabel("Go to page")).toHaveValue("17");
+  await page.keyboard.press("Escape");
 
   // Printable memo.
   const url = page.url();

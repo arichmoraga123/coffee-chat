@@ -267,7 +267,7 @@ export type LabCase = {
 };
 
 /** Per-case authored content kept on the server. */
-export type DiligenceResponse = { id: string; response: string; kind: "data" | "risk" | "unavailable"; why: string; exhibit?: Exhibit };
+export type DiligenceResponse = { id: string; response: string; kind: "data" | "risk" | "unavailable"; why: string; exhibit?: Exhibit; doc?: { ref: string; title: string; content: string } | null };
 
 export type NumericKey = {
   kind: "numeric";
@@ -399,6 +399,8 @@ export type AttemptState = {
   adjustmentNotes: Record<string, string>;
   concerns: Concern[];
   pins: string[];
+  /** Passages flagged in the seller deck (CIM/CIP). */
+  deckFlags?: import("./cip").DeckFlag[];
   /** Student overrides per scenario (operating inputs). */
   overrides: Partial<Record<ScenarioId, Inputs>>;
   /** Custom scenario inherits Base unless unlinked. */

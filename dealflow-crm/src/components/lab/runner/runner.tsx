@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, Check, CloudOff, Loader2, Lock, Timer } from "lucide-react";
+import { AlertTriangle, ArrowRight, BookOpen, Check, CloudOff, Loader2, Lock, Timer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
+import { CipDeck } from "./cip-deck";
 import { STRATEGY_LABELS, type AttemptScore, type Exhibit, type LabCase, type Stage } from "@/lib/lab/types";
 import type { PublicAttempt } from "@/lib/lab/server";
 import { Brief, DealRoom } from "./deal-room";
@@ -34,6 +35,7 @@ export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, 
   const [debrief, setDebrief] = useState<DebriefData | null>(initialDebrief);
   const [score, setScore] = useState<AttemptScore | null>(initialScore);
   const [exhibitModal, setExhibitModal] = useState<{ id: string; row?: string } | null>(null);
+  const [deckPage, setDeckPage] = useState<number | null>(null);
   const mode = attempt.mode;
   const frozen = Boolean(api.grading.frozen);
   const submitted = api.status === "submitted";
@@ -47,7 +49,8 @@ export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, 
   }, [c.exhibits, api.unlocked.diligence, api.state.event]);
 
   const openExhibit = useCallback((id: string, row?: string) => setExhibitModal({ id, row }), []);
-  const ctx: LabCtx = { c, api, mode, attemptId: attempt.id, openExhibit, exhibits };
+  const openDeck = useCallback((page?: number) => setDeckPage(page ?? 1), []);
+  const ctx: LabCtx = { c, api, mode, attemptId: attempt.id, openExhibit, exhibits, openDeck };
 
   // Timer (interview mode).
   const [now, setNow] = useState<number | null>(null);
@@ -140,6 +143,9 @@ export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, 
                   {Math.floor(remaining / 60000)}:{String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0")}
                 </span>
               ) : null}
+              <Button size="sm" variant="secondary" onClick={() => openDeck()}>
+                <BookOpen className="h-3.5 w-3.5" /> Seller deck
+              </Button>
               <SaveStatus api={api} />
               {next ? (
                 <Button size="sm" variant="primary" onClick={next.run}>
@@ -220,6 +226,10 @@ export function LabRunner({ c, attempt, unlocked, initialDebrief, initialScore, 
 
         <Modal open={Boolean(exModal)} title={exModal?.title ?? "Exhibit"} onClose={() => setExhibitModal(null)} className="max-w-3xl">
           {exModal ? <ExhibitTable e={exModal} pins={api.state.pins} highlight={exhibitModal?.row ?? null} onPin={(id) => api.setState((st) => ({ ...st, pins: st.pins.includes(id) ? st.pins.filter((p) => p !== id) : [...st.pins, id] }))} readonly={api.readonly} /> : null}
+        </Modal>
+
+        <Modal open={deckPage !== null} title={`${c.company}: seller's deck`} onClose={() => setDeckPage(null)} className="max-w-6xl">
+          {deckPage !== null ? <CipDeck key={deckPage} initialPage={deckPage} reveal={submitted ? debrief?.deck ?? null : null} /> : null}
         </Modal>
 
         <Modal open={Boolean(api.conflict)} title="This attempt changed in another tab" onClose={() => undefined}>

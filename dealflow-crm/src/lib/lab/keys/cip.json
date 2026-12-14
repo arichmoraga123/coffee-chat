@@ -1,0 +1,2110 @@
+{
+ "summit-lender": {
+  "summary": "A 24% customer hiding behind three names, and a $2 add-back with no plan.",
+  "evidence": [
+   {
+    "anchor": "subsidiaries of Crestline Property Management Group",
+    "page": 17,
+    "bbox": [
+     0.3107,
+     0.5932,
+     0.5135,
+     0.608
+    ]
+   },
+   {
+    "anchor": "Anticipated route-density savings",
+    "page": 16,
+    "bbox": [
+     0.0547,
+     0.393,
+     0.19,
+     0.4087
+    ]
+   },
+   {
+    "anchor": "Settlement agreement dated 14 Oct 2025",
+    "page": 16,
+    "bbox": [
+     0.6896,
+     0.3277,
+     0.8525,
+     0.3434
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Closed legal matter add-back ($1.0M)",
+    "why": "Looks like a convenient add-back but is supported: signed settlement, full release, payment confirmed (data room 4.2)."
+   },
+   {
+    "item": "Gross margin up from 29.5% to 30.6%",
+    "why": "Comes from CPI escalators written into the agreements, not from cutting costs; escalators have kept pace with wage increases."
+   },
+   {
+    "item": "Very low historical taxes",
+    "why": "Summit is a pass-through entity; the family pays income taxes personally. The seller case uses $2.5M for the buyer's structure."
+   },
+   {
+    "item": "Deferred revenue of $5.0M",
+    "why": "Maintenance billed quarterly in advance; normal for the industry and already in the working-capital peg."
+   }
+  ],
+  "docs": {
+   "route-plan": {
+    "ref": "4.1",
+    "title": "Routing software evaluation memo and vendor quotes",
+    "content": "Two vendors have demonstrated software (October and December 2025). No statement of work or contract has been signed and no pilot has started. Management's $2.0M estimate takes a 9% cut in drive time from a vendor case study and applies it to Summit's technician cost. Vendor quotes: $0.4M setup plus $0.25M a year in licenses (not in the bridge). Earliest go-live is the second half of FY2026."
+   },
+   "settlement": {
+    "ref": "4.2",
+    "title": "Legal settlement agreement and payment confirmation",
+    "content": "Settlement of a 2024 contract dispute with a former subcontractor, signed 14 October 2025. Full release of claims. $1.0M wired 20 October 2025. No similar claims are pending. This add-back is supported."
+   },
+   "parent-list": {
+    "ref": "4.3",
+    "title": "Customer list by ultimate parent",
+    "content": "Crestline Property Management Group 24.0% (Crestline Residential 11.0%, Crestline Commercial 8.0%, Harbor Crest 5.0%; all renew 30 April 2026 under one MSA). Halvorsen Medical Campus 6.5%. Northgate Housing Authority 5.5%. Remaining 1,140 accounts 64.0%, none above 1.5%."
+   },
+   "renewals": {
+    "ref": "4.4",
+    "title": "Renewals, cancellations and notices, FY2023–FY2025",
+    "content": "Service revenue retention: 95.8% (FY2023), 95.1% (FY2024), 94.6% (FY2025). Cancelled accounts were mostly single buildings that were sold or moved to manufacturers. No termination notices have been received from any account above 1% of revenue in the last three years."
+   },
+   "techs": {
+    "ref": "4.5",
+    "title": "Technician headcount, wages and overtime",
+    "content": "Average technician wage rose 4.5% in FY2024 and 6.0% in FY2025. Attrition is 24% against an industry level of about 15%, concentrated in technicians with under two years' tenure. 18 roles are open; average time to fill is 74 days. Overtime is 11% of hours, up from 7% in FY2023. Price escalators have so far covered wage increases."
+   },
+   "capex": {
+    "ref": "4.6",
+    "title": "Capex detail and fleet schedule",
+    "content": "FY2025 capex of $3.0M was $2.6M maintenance and $0.4M growth (vans for new routes). 41 of 118 service vans are more than eight years old. Replacing them over FY2027–FY2028 adds about $1.2M a year in those two years."
+   },
+   "revolver": {
+    "ref": "4.7",
+    "title": "Sponsor liquidity support",
+    "content": "Granite Peak intends to arrange a $10M revolver from a separate bank but has no commitment yet. The draft credit agreement gives the sponsor an equity cure right (twice over the life of the loan), but the sponsor is not obliged to use it."
+   },
+   "nwc": {
+    "ref": "4.8",
+    "title": "Monthly working capital, FY2025",
+    "content": "Net working capital ranges from $7.4M to $9.1M through the year; it peaks in Q3, when modernization milestones are billed. Company-wide DSO is 51 days; Crestline entities pay in about 68 days, and $0.6M of Crestline receivables are more than 90 days old. Each 10 days of slower payment by Crestline ties up about $0.9M."
+   }
+  }
+ },
+ "summit-sponsor": {
+  "summary": "Paying 10.0x for earnings that are really 10.87x.",
+  "evidence": [
+   {
+    "anchor": "subsidiaries of Crestline Property Management Group",
+    "page": 17,
+    "bbox": [
+     0.3107,
+     0.5932,
+     0.5135,
+     0.608
+    ]
+   },
+   {
+    "anchor": "Anticipated route-density savings",
+    "page": 16,
+    "bbox": [
+     0.0547,
+     0.393,
+     0.19,
+     0.4087
+    ]
+   },
+   {
+    "anchor": "Settlement agreement dated 14 Oct 2025",
+    "page": 16,
+    "bbox": [
+     0.6896,
+     0.3277,
+     0.8525,
+     0.3434
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Closed legal matter add-back ($1.0M)",
+    "why": "Looks like a convenient add-back but is supported: signed settlement, full release, payment confirmed (data room 4.2)."
+   },
+   {
+    "item": "Gross margin up from 29.5% to 30.6%",
+    "why": "Comes from CPI escalators written into the agreements, not from cutting costs; escalators have kept pace with wage increases."
+   },
+   {
+    "item": "Very low historical taxes",
+    "why": "Summit is a pass-through entity; the family pays income taxes personally. The seller case uses $2.5M for the buyer's structure."
+   },
+   {
+    "item": "Deferred revenue of $5.0M",
+    "why": "Maintenance billed quarterly in advance; normal for the industry and already in the working-capital peg."
+   }
+  ],
+  "docs": {
+   "route-plan": {
+    "ref": "4.1",
+    "title": "Routing software evaluation memo and vendor quotes",
+    "content": "Two vendors have demonstrated software (October and December 2025). No statement of work or contract has been signed and no pilot has started. Management's $2.0M estimate takes a 9% cut in drive time from a vendor case study and applies it to Summit's technician cost. Vendor quotes: $0.4M setup plus $0.25M a year in licenses (not in the bridge). Earliest go-live is the second half of FY2026."
+   },
+   "settlement": {
+    "ref": "4.2",
+    "title": "Legal settlement agreement and payment confirmation",
+    "content": "Settlement of a 2024 contract dispute with a former subcontractor, signed 14 October 2025. Full release of claims. $1.0M wired 20 October 2025. No similar claims are pending. This add-back is supported."
+   },
+   "parent-list": {
+    "ref": "4.3",
+    "title": "Customer list by ultimate parent",
+    "content": "Crestline Property Management Group 24.0% (Crestline Residential 11.0%, Crestline Commercial 8.0%, Harbor Crest 5.0%; all renew 30 April 2026 under one MSA). Halvorsen Medical Campus 6.5%. Northgate Housing Authority 5.5%. Remaining 1,140 accounts 64.0%, none above 1.5%."
+   },
+   "renewals": {
+    "ref": "4.4",
+    "title": "Renewals, cancellations and notices, FY2023–FY2025",
+    "content": "Service revenue retention: 95.8% (FY2023), 95.1% (FY2024), 94.6% (FY2025). Cancelled accounts were mostly single buildings that were sold or moved to manufacturers. No termination notices have been received from any account above 1% of revenue in the last three years."
+   },
+   "techs": {
+    "ref": "4.5",
+    "title": "Technician headcount, wages and overtime",
+    "content": "Average technician wage rose 4.5% in FY2024 and 6.0% in FY2025. Attrition is 24% against an industry level of about 15%, concentrated in technicians with under two years' tenure. 18 roles are open; average time to fill is 74 days. Overtime is 11% of hours, up from 7% in FY2023. Price escalators have so far covered wage increases."
+   },
+   "capex": {
+    "ref": "4.6",
+    "title": "Capex detail and fleet schedule",
+    "content": "FY2025 capex of $3.0M was $2.6M maintenance and $0.4M growth (vans for new routes). 41 of 118 service vans are more than eight years old. Replacing them over FY2027–FY2028 adds about $1.2M a year in those two years."
+   },
+   "revolver": {
+    "ref": "4.7",
+    "title": "Sponsor liquidity support",
+    "content": "Granite Peak intends to arrange a $10M revolver from a separate bank but has no commitment yet. The draft credit agreement gives the sponsor an equity cure right (twice over the life of the loan), but the sponsor is not obliged to use it."
+   },
+   "nwc": {
+    "ref": "4.8",
+    "title": "Monthly working capital, FY2025",
+    "content": "Net working capital ranges from $7.4M to $9.1M through the year; it peaks in Q3, when modernization milestones are billed. Company-wide DSO is 51 days; Crestline entities pay in about 68 days, and $0.6M of Crestline receivables are more than 90 days old. Each 10 days of slower payment by Crestline ties up about $0.9M."
+   }
+  }
+ },
+ "patchbay-seed": {
+  "summary": "$100k of MRR, of which $12k is one-time setup fees.",
+  "evidence": [
+   {
+    "anchor": "of which implementation fees",
+    "page": 7,
+    "bbox": [
+     0.0479,
+     0.3521,
+     0.1677,
+     0.3679
+    ]
+   },
+   {
+    "anchor": "of which implementation fees",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3365,
+     0.1677,
+     0.3522
+    ]
+   },
+   {
+    "anchor": "Implementation fees end in March and are not renewable",
+    "page": 15,
+    "bbox": [
+     0.2508,
+     0.5321,
+     0.4688,
+     0.5469
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "February cash fell $580k",
+    "why": "$200k of it is one-time (cloud prepayment and SOC 2 audit); underlying burn is about $380k a month."
+   },
+   {
+    "item": "Option pool top-up inside the pre-money",
+    "why": "Standard and disclosed; it lowers the effective price for existing holders, not the lead."
+   },
+   {
+    "item": "SAFE converts at a $10M cap",
+    "why": "Standard pre-seed terms; the conversion is already inside the pre-money."
+   },
+   {
+    "item": "2% monthly churn",
+    "why": "Real and steady across cohorts; not where the problem is."
+   }
+  ],
+  "docs": {
+   "cohorts": {
+    "ref": "1",
+    "title": "Revenue and logo retention by monthly cohort",
+    "content": "Customers signed in 2025, by signing quarter. Logo retention after six months: 90% (Q1), 91% (Q2), 89% (Q3). Revenue retention after six months: 92%, 93%, 90%. Monthly revenue churn of about 2%, consistent with the dashboard. Excludes implementation fees."
+   },
+   "pilots": {
+    "ref": "2",
+    "title": "Enterprise pilot agreements",
+    "content": "Two three-month pilots (January–March 2026). Each pays a $6,000 monthly setup fee. At the end of March each customer may sign an annual plan 'subject to successful evaluation'. Neither has committed to an annual plan. The setup fee does not continue after March."
+   },
+   "bank": {
+    "ref": "3",
+    "title": "Bank statements, December 2025–February 2026",
+    "content": "Month-end balances $1.90M, $1.48M and $0.90M, matching the dashboard. February includes a $140k annual cloud prepayment and a $60k SOC 2 audit payment; January includes $50k of legal fees."
+   },
+   "pipeline": {
+    "ref": "4",
+    "title": "Qualified pipeline",
+    "content": "21 qualified opportunities worth $380k of ARR, or $110k weighted by stage. Includes the two pilots at $144k of ARR if they convert to Enterprise plans."
+   },
+   "safe": {
+    "ref": "5",
+    "title": "Pre-seed SAFE and side letter",
+    "content": "$1.0M post-money SAFE, $10.0M cap, 20% discount, most-favored-nation clause. A side letter gives the SAFE investor a pro rata right in the seed and Series A."
+   },
+   "hiring": {
+    "ref": "6",
+    "title": "Hiring plan by month",
+    "content": "Five engineers hired in months 2, 4, 6, 9 and 12. No hires are tied to revenue milestones. Delaying the last two hires by six months saves about $0.15M."
+   },
+   "competition": {
+    "ref": "7",
+    "title": "Competitive pricing and lost deals",
+    "content": "Of 14 lost deals in the last six months, 6 went to open-source tools, 5 to Probewire (about $400 a month) and 3 to Contractly. Patchbay has discounted the Team plan by 20–30% in four recent wins."
+   }
+  }
+ },
+ "linden-court": {
+  "summary": "Broker NOI of $1.401M omits $0.12M of site payroll.",
+  "evidence": [
+   {
+    "anchor": "Pro forma removes payroll",
+    "page": 14,
+    "bbox": [
+     0.729,
+     0.2977,
+     0.8816,
+     0.3075
+    ]
+   },
+   {
+    "anchor": "a buyer must hire them",
+    "page": 14,
+    "bbox": [
+     0.654,
+     0.4019,
+     0.7928,
+     0.412
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Group D rents of $21,000",
+    "why": "Supported by signed leases and nearby renovated comps."
+   },
+   {
+    "item": "6% vacancy and bad debt",
+    "why": "In line with the submarket."
+   },
+   {
+    "item": "4% management fee",
+    "why": "Market rate."
+   }
+  ],
+  "docs": {
+   "staff": {
+    "ref": "1",
+    "title": "Site staffing arrangement",
+    "content": "The site manager and maintenance technician are employed by a seller affiliate and reimbursed outside the property's books ($0.12M a year including benefits). The arrangement ends at sale; a buyer must hire them or replace them."
+   },
+   "comps": {
+    "ref": "2",
+    "title": "Renovated unit leases",
+    "content": "24 Group D leases signed in the last 12 months averaged $21,000 a year; renewals at +3%. Comparable renovated units nearby lease at $21,600–22,200."
+   },
+   "taxes": {
+    "ref": "3",
+    "title": "Property tax status",
+    "content": "The county's practice is to reassess on sale. The seller has not received or appealed a reassessment."
+   },
+   "insurance": {
+    "ref": "4",
+    "title": "Insurance policy",
+    "content": "Current policy $0.12M a year, renews 1 June 2026. The renewal quote has not yet been received."
+   },
+   "turns": {
+    "ref": "5",
+    "title": "Unit turn log",
+    "content": "Classic units: average 21 days. Group D renovations (2023–2024): average 58 days offline, plus a half-month concession to re-lease."
+   },
+   "capex": {
+    "ref": "6",
+    "title": "Property condition report",
+    "content": "Roofs replaced 2018. Water heaters replaced as needed. Parking lot resurfacing recommended within three years (about $60k)."
+   },
+   "delinquency": {
+    "ref": "7",
+    "title": "Delinquency report",
+    "content": "Four tenants owe $14k in total; two are on payment plans."
+   }
+  }
+ },
+ "cedar-fund-iv": {
+  "summary": "'$34.0M plus Harlow upside': Harlow was paid to the seller on 20 March.",
+  "evidence": [
+   {
+    "anchor": "Distribution: Harlow Brands sale",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3638,
+     0.178,
+     0.3795
+    ]
+   },
+   {
+    "anchor": "paid to the limited partner of record",
+    "page": 15,
+    "bbox": [
+     0.1724,
+     0.4784,
+     0.3104,
+     0.4932
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Dunmore Retail",
+    "why": "Already marked to 0.50x expected exit; only 10% of NAV."
+   },
+   {
+    "item": "$4.0M unfunded",
+    "why": "Small and earmarked for a follow-on."
+   },
+   {
+    "item": "1.5% annual fees",
+    "why": "Normal for a fund in its extension period."
+   }
+  ],
+  "docs": {
+   "alder": {
+    "ref": "1",
+    "title": "Alder Health sale process update",
+    "content": "Sale process launched in January 2026. Four first-round bids; two strategics and one sponsor invited to the second round, with bids due in June 2026."
+   },
+   "marks": {
+    "ref": "2",
+    "title": "Q1 2026 public comparables by company",
+    "content": "Healthcare services −3%, packaged food −5%, vertical software −9%, specialty retail −11%. Q1 marks are not final."
+   },
+   "dunmore": {
+    "ref": "3",
+    "title": "Dunmore covenant waiver",
+    "content": "Waiver granted in 2025 for a leverage covenant breach; required a $3M equity cure from the fund (funded) and a 50 bp margin step-up."
+   },
+   "consent": {
+    "ref": "4",
+    "title": "GP consent and ROFR",
+    "content": "GP consent is required and customary. Other LPs have no right of first refusal."
+   },
+   "extension": {
+    "ref": "5",
+    "title": "Fund term",
+    "content": "The fund term ends in 2027 with two one-year extensions available at the GP's discretion with advisory committee consent. No decision has been made."
+   },
+   "calls": {
+    "ref": "6",
+    "title": "Unfunded commitment uses",
+    "content": "Follow-on investment in Cascade Software and fund expenses through the extension period."
+   },
+   "seller": {
+    "ref": "7",
+    "title": "Seller's rationale",
+    "content": "The plan is over its private equity target after public markets fell, and is selling older interests to rebalance."
+   }
+  }
+ },
+ "northstar-retail": {
+  "summary": "'Adjusted margin 6.6%' excludes markdowns that recur almost every quarter.",
+  "evidence": [
+   {
+    "anchor": "Excluded from adjusted results",
+    "page": 13,
+    "bbox": [
+     0.7446,
+     0.3639,
+     0.8577,
+     0.3784
+    ]
+   },
+   {
+    "anchor": "Resets were also recorded in fiscal 2024",
+    "page": 13,
+    "bbox": [
+     0.3044,
+     0.4784,
+     0.4555,
+     0.4932
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "CFO share sale",
+    "why": "Small and under a pre-arranged plan."
+   },
+   {
+    "item": "Short interest of 6%",
+    "why": "Unremarkable."
+   },
+   {
+    "item": "Net debt of $700M",
+    "why": "Modest leverage; revolver largely undrawn."
+   }
+  ],
+  "docs": {
+   "resets": {
+    "ref": "1",
+    "title": "Inventory reset detail",
+    "content": "FY2024: outerwear and denim ($52M across two quarters). FY2025: aged spring inventory (Q1, $28M), back-to-school overbuy (Q3, $30M), holiday outerwear (Q4, $36M). Each was clearance of excess seasonal inventory."
+   },
+   "freight": {
+    "ref": "2",
+    "title": "Freight cost bridge",
+    "content": "Management estimates about 50 bp of operating margin from lower freight in FY2026."
+   },
+   "inventory": {
+    "ref": "3",
+    "title": "Inventory versus sales",
+    "content": "Year-end inventory rose 9.2% while sales grew 1.9%."
+   },
+   "short": {
+    "ref": "4",
+    "title": "Short interest",
+    "content": "6% of float; about 3 days to cover."
+   },
+   "guidance": {
+    "ref": "5",
+    "title": "Management guidance",
+    "content": "'Adjusted operating margin of approximately 7%' for FY2026. Reported margin is not guided."
+   },
+   "insiders": {
+    "ref": "6",
+    "title": "Insider transactions",
+    "content": "CFO sold 20,000 shares in November 2025 under a 10b5-1 plan. No insider purchases in 12 months."
+   },
+   "credit": {
+    "ref": "7",
+    "title": "Credit facility",
+    "content": "$1.0B asset-based revolver, $750M undrawn; springing fixed-charge covenant only if availability falls below 10%."
+   }
+  }
+ },
+ "forgeline": {
+  "summary": "$12.5M 'adjusted' EBITDA at the top of the truck cycle.",
+  "evidence": [
+   {
+    "anchor": "not supported by signed customer price increases",
+    "page": 14,
+    "bbox": [
+     0.1865,
+     0.4061,
+     0.3761,
+     0.421
+    ]
+   },
+   {
+    "anchor": "Class 8 truck build rates peaked in 2023",
+    "page": 6,
+    "bbox": [
+     0.0417,
+     0.2185,
+     0.2381,
+     0.2379
+    ]
+   },
+   {
+    "anchor": "Class 8 truck build rates peaked in 2023",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4423,
+     0.2137,
+     0.4571
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Capex below depreciation",
+    "why": "Small; mostly one deferred press rebuild."
+   },
+   {
+    "item": "Aftermarket business",
+    "why": "Steady, follows the installed fleet."
+   },
+   {
+    "item": "Inventory build",
+    "why": "Steel bought ahead of price increases."
+   }
+  ],
+  "docs": {
+   "kessler": {
+    "ref": "1",
+    "title": "Kessler Trucks commercial file",
+    "content": "Kessler's annual supplier review began in February 2026. No changes have been communicated to ForgeLine yet."
+   },
+   "surcharge": {
+    "ref": "2",
+    "title": "Steel surcharge status",
+    "content": "Surcharge letters were sent to 11 OEM and distributor customers in December 2025. None has signed; Kessler has not responded."
+   },
+   "backlog": {
+    "ref": "3",
+    "title": "Order backlog",
+    "content": "Backlog for Q2–Q3 2026 is 8% below the same period last year."
+   },
+   "inventory": {
+    "ref": "4",
+    "title": "Inventory detail",
+    "content": "$14.0M against $12.6M a year ago; steel bar stock was bought ahead of expected price increases."
+   },
+   "sponsor": {
+    "ref": "5",
+    "title": "Sponsor equity commitment",
+    "content": "Granite Ridge will accept an equity cure right but will not commit to fund one."
+   },
+   "capex": {
+    "ref": "6",
+    "title": "Capex and maintenance",
+    "content": "Capex has run below depreciation since 2023; a press rebuild (about $0.8M) was deferred to 2027."
+   },
+   "abl": {
+    "ref": "7",
+    "title": "Collateral summary",
+    "content": "Eligible receivables of about $12M and inventory of $14M could support an asset-based revolver of roughly $12–14M."
+   }
+  }
+ },
+ "harborpoint": {
+  "summary": "Adjusted EBITDA of $16.0M includes $2.0M that isn't live, while retention falls.",
+  "evidence": [
+   {
+    "anchor": "Contracted ARR not yet live",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1576,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "Three of the five signed implementations",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4784,
+     0.2199,
+     0.4932
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Capitalized software development",
+    "why": "About 5% of revenue, normal for the sector."
+   },
+   {
+    "item": "74% gross margin",
+    "why": "Stable and in line with peers."
+   },
+   {
+    "item": "Amendment fee and PIK premium",
+    "why": "Real economics for the lender; not where the risk sits."
+   }
+  ],
+  "docs": {
+   "churn": {
+    "ref": "1",
+    "title": "Q1 2026 lost customers",
+    "content": "Two mid-size property managers ($1.1M of ARR) moved to RentLedger on price."
+   },
+   "corvale": {
+    "ref": "2",
+    "title": "Corvale REIT contract",
+    "content": "Corvale's contract renews 31 December 2026. Renewal discussions are planned for Q3."
+   },
+   "backlog": {
+    "ref": "3",
+    "title": "Implementation schedule",
+    "content": "Five signed implementations ($2.0M of ARR): three have slipped at least once, two are renegotiating price. Current go-live targets range from Q3 2026 to Q1 2027."
+   },
+   "sponsor": {
+    "ref": "4",
+    "title": "Sponsor equity",
+    "content": "Brightwell will consider up to $10M of new equity, but only alongside the amendment."
+   },
+   "pricing": {
+    "ref": "5",
+    "title": "Competitive pricing",
+    "content": "RentLedger prices 20–30% below HarborPoint for mid-size managers."
+   },
+   "cash": {
+    "ref": "6",
+    "title": "Liquidity",
+    "content": "Cash of $7M; no revolver. Cash after interest has been $1.4–2.4M a year."
+   },
+   "refi": {
+    "ref": "7",
+    "title": "Refinancing market",
+    "content": "See valuation benchmarks: 4.0–5.0x for borrowers with gross retention below 90%."
+   }
+  }
+ },
+ "meadow-dental": {
+  "summary": "'29% growth' and $24.0M pro forma EBITDA: mostly acquisitions and unsigned synergies.",
+  "evidence": [
+   {
+    "anchor": "Procurement and billing synergies",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.3638,
+     0.1856,
+     0.3795
+    ]
+   },
+   {
+    "anchor": "Same-practice EBITDA growth",
+    "page": 4,
+    "bbox": [
+     0.0417,
+     0.4801,
+     0.1703,
+     0.4971
+    ]
+   },
+   {
+    "anchor": "Same-practice EBITDA growth",
+    "page": 7,
+    "bbox": [
+     0.0479,
+     0.5488,
+     0.1667,
+     0.5645
+    ]
+   },
+   {
+    "anchor": "Same-practice EBITDA growth",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3638,
+     0.1667,
+     0.3795
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Full-year effect of 2025 acquisitions ($2.5M)",
+    "why": "Real: practices already owned, pre-acquisition P&Ls reviewed by the QoE firm."
+   },
+   {
+    "item": "Same-practice growth of ~4%",
+    "why": "Solid and documented."
+   },
+   {
+    "item": "Founder rollover",
+    "why": "Aligns the founder; not a problem."
+   }
+  ],
+  "docs": {
+   "same": {
+    "ref": "1",
+    "title": "Practice-level P&Ls",
+    "content": "34 practice P&Ls. Same-practice EBITDA growth of 3.5–4.2% a year; six practices declined in 2025."
+   },
+   "dentists": {
+    "ref": "2",
+    "title": "Non-compete schedule",
+    "content": "88 of 110 dentists have non-competes, with an average of 3.2 years remaining; 14 expire in 2027."
+   },
+   "pipeline": {
+    "ref": "3",
+    "title": "Add-on status",
+    "content": "Discussions only; no LOI signed. The selling group is also talking to other DSOs."
+   },
+   "prices": {
+    "ref": "4",
+    "title": "Recent practice prices",
+    "content": "Groups of 10+ practices traded at 7.5–8.5x EBITDA in 2025–2026."
+   },
+   "synergy": {
+    "ref": "5",
+    "title": "Synergy plan",
+    "content": "Supply contract out to bid; central billing system scheduled for 2027. No contracts signed."
+   },
+   "payer": {
+    "ref": "6",
+    "title": "Payer mix",
+    "content": "About 78% insurance and 22% self-pay."
+   },
+   "founder": {
+    "ref": "7",
+    "title": "Founder plans",
+    "content": "Founder intends to stay three years and keep practicing two days a week."
+   }
+  }
+ },
+ "atlas-packaging": {
+  "summary": "$40.0M segment EBITDA and $5.0M capex: a division that never paid its own way.",
+  "evidence": [
+   {
+    "anchor": "Capex has run at half of depreciation",
+    "page": 14,
+    "bbox": [
+     0.064,
+     0.4784,
+     0.2043,
+     0.4932
+    ]
+   },
+   {
+    "anchor": "Total stand-alone run-rate",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.436,
+     0.156,
+     0.4518
+    ]
+   },
+   {
+    "anchor": "Maintenance capex to sustain current output",
+    "page": 16,
+    "bbox": [
+     0.0479,
+     0.2916,
+     0.2288,
+     0.3073
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Containerboard price exposure",
+    "why": "Mostly passed through on index-linked contracts."
+   },
+   {
+    "item": "Shared customers",
+    "why": "Separate contracts; low risk."
+   },
+   {
+    "item": "Stapled financing",
+    "why": "Normal in an auction."
+   }
+  ],
+  "docs": {
+   "tsa": {
+    "ref": "1",
+    "title": "TSA scope and pricing",
+    "content": "Scope: IT and ERP hosting, payroll, insurance. Pricing to be provided before final bids. Halvorsen has said it prefers not to extend beyond 12 months."
+   },
+   "customers": {
+    "ref": "2",
+    "title": "Shared customers",
+    "content": "Four of Atlas's top 10 customers also buy labels from another Halvorsen division; contracts are separate."
+   },
+   "pension": {
+    "ref": "3",
+    "title": "Pension and benefits",
+    "content": "No defined-benefit plans transfer. Employees are in Halvorsen's 401(k), to be replaced by a stand-alone plan."
+   },
+   "downtime": {
+    "ref": "4",
+    "title": "Downtime log",
+    "content": "Mostly corrugator #2 at Plant 3 and two boiler failures; both are in Kemp's deferred-projects list."
+   },
+   "pricing": {
+    "ref": "5",
+    "title": "Customer contract terms",
+    "content": "About 70% of volume is on index-linked contracts with a one-quarter lag."
+   },
+   "audit": {
+    "ref": "6",
+    "title": "Audit plan",
+    "content": "No audit is planned before signing; Halvorsen will provide a reviewed carve-out."
+   },
+   "mgmt": {
+    "ref": "7",
+    "title": "Management retention",
+    "content": "The president and three of six plant managers have retention agreements."
+   }
+  }
+ },
+ "cobalt-health": {
+  "summary": "1.5% blended churn hides 3.5% churn in every cohort Cobalt still sells to.",
+  "evidence": [
+   {
+    "anchor": "Every customer signed since 2023",
+    "page": 11,
+    "bbox": [
+     0.3167,
+     0.2827,
+     0.4621,
+     0.2997
+    ]
+   },
+   {
+    "anchor": "Every customer signed since 2023",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4423,
+     0.1904,
+     0.4571
+    ]
+   },
+   {
+    "anchor": "The blended rate includes the 2021–2022 cohorts",
+    "page": 14,
+    "bbox": [
+     0.064,
+     0.5145,
+     0.2485,
+     0.5293
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "70% gross margin",
+    "why": "Includes implementation staff; in line with peers."
+   },
+   {
+    "item": "Group cohort retention of 98%",
+    "why": "Real, but contractually locked until 2027."
+   },
+   {
+    "item": "Pool top-up inside the pre-money",
+    "why": "Standard and disclosed."
+   }
+  ],
+  "docs": {
+   "cohorts": {
+    "ref": "1",
+    "title": "Single-site retention by signing month",
+    "content": "Single-site cohorts since 2023 churn 3.4–3.7% of MRR a month; about 65% of MRR remains after 12 months."
+   },
+   "contracts": {
+    "ref": "2",
+    "title": "Group contract schedule",
+    "content": "22 group contracts expire January 2027 and 19 in July 2027. Renewal terms not yet discussed."
+   },
+   "why": {
+    "ref": "3",
+    "title": "Cancellation reasons",
+    "content": "Price (35%), switching to a competitor (25%), clinic closure or sale (30%), other (10%)."
+   },
+   "cac": {
+    "ref": "4",
+    "title": "CAC and payback",
+    "content": "About $6,800 per clinic; gross-margin payback of about 21 months."
+   },
+   "bank": {
+    "ref": "5",
+    "title": "Bank statements",
+    "content": "Balances match the dashboard: $4.5M (March), $3.75M (April), $3.0M (May)."
+   },
+   "hiring": {
+    "ref": "6",
+    "title": "Hiring plan",
+    "content": "14 sales hires planned over 12 months; founders open to phasing in two tranches."
+   },
+   "competition": {
+    "ref": "7",
+    "title": "Competitive losses",
+    "content": "ClinicFlow and regional players, mostly on price."
+   }
+  }
+ },
+ "loomworks": {
+  "summary": "A 'flat' $576M round that returns 1.0x at a $400M sale, on ARR that isn't all billing.",
+  "evidence": [
+   {
+    "anchor": "Signed, not live",
+    "page": 5,
+    "bbox": [
+     0.5842,
+     0.3381,
+     0.6501,
+     0.3548
+    ]
+   },
+   {
+    "anchor": "Signed, not live",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3638,
+     0.1098,
+     0.3795
+    ]
+   },
+   {
+    "anchor": "Two of the nine signed brands",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.5145,
+     0.1784,
+     0.5293
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Pari passu preferences",
+    "why": "Standard structure; the issue is how much preference sits ahead of common."
+   },
+   {
+    "item": "104% NRR on live customers",
+    "why": "Healthy."
+   },
+   {
+    "item": "Venture debt offer",
+    "why": "An option, not a problem."
+   }
+  ],
+  "docs": {
+   "golive": {
+    "ref": "1",
+    "title": "Go-live schedule",
+    "content": "Nine brands: five scheduled within six months, two within twelve, two delayed indefinitely."
+   },
+   "c": {
+    "ref": "2",
+    "title": "Series C terms",
+    "content": "Series C has broad-based weighted-average anti-dilution. A senior preference needs a majority of the Series C; the lead has not been asked."
+   },
+   "buyers": {
+    "ref": "3",
+    "title": "Strategic acquirer list",
+    "content": "Six ERP and supply-chain vendors; recent deals at 8–9x ARR."
+   },
+   "nrr": {
+    "ref": "4",
+    "title": "Live customer retention",
+    "content": "Net revenue retention 104%; gross revenue retention 91%."
+   },
+   "burn": {
+    "ref": "5",
+    "title": "Cost plan",
+    "content": "Management identified $0.6M a month of savings outside implementation teams."
+   },
+   "mgmt": {
+    "ref": "6",
+    "title": "Waterfall model",
+    "content": "Company waterfall model available; outputs depend on preference terms."
+   },
+   "debt": {
+    "ref": "7",
+    "title": "Venture debt",
+    "content": "One lender offered $25M at 11% with a revenue covenant; the board declined."
+   }
+  }
+ },
+ "pier8-logistics": {
+  "summary": "'Mark-to-market upside' that assumes the largest tenant renews for free.",
+  "evidence": [
+   {
+    "anchor": "Probability Harbor renews",
+    "page": 15,
+    "bbox": [
+     0.0882,
+     0.2054,
+     0.2541,
+     0.2162
+    ]
+   },
+   {
+    "anchor": "Harbor is consolidating",
+    "page": 15,
+    "bbox": [
+     0.6784,
+     0.1988,
+     0.8259,
+     0.2095
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Buildings B and C below market",
+    "why": "Long leases with 3% bumps; stable income."
+   },
+   {
+    "item": "Tax reassessment",
+    "why": "Recoverable from tenants under triple-net leases."
+   },
+   {
+    "item": "Roof replacement",
+    "why": "Within five years and modest."
+   }
+  ],
+  "docs": {
+   "harbor": {
+    "ref": "1",
+    "title": "Harbor Freight correspondence",
+    "content": "Harbor's real estate team declined to meet bidders before an LOI. Its broker confirmed the inland facility is under construction."
+   },
+   "estoppel": {
+    "ref": "2",
+    "title": "Harbor Freight lease and estoppel",
+    "content": "Estoppel available at signing. Harbor has one five-year renewal option at 95% of market rent; notice is due by July 2026."
+   },
+   "comps": {
+    "ref": "3",
+    "title": "Leasing comparables",
+    "content": "Three large leases at $9.25–9.60/SF after 7–11 months of vacancy; TI $3.50–5.00/SF."
+   },
+   "roof": {
+    "ref": "4",
+    "title": "Building A condition",
+    "content": "Roof installed 2007; replacement (~$1.1M) expected within five years. Dock doors serviceable."
+   },
+   "taxes": {
+    "ref": "5",
+    "title": "Property tax",
+    "content": "Reassessment on sale is expected; taxes are recoverable from tenants under triple-net leases."
+   },
+   "credit": {
+    "ref": "6",
+    "title": "Coastline Parts credit",
+    "content": "Private company, ~$400M revenue, profitable; parent guarantee on the lease."
+   },
+   "zoning": {
+    "ref": "7",
+    "title": "Building A divisibility",
+    "content": "Yes: two 100,000 SF units with about $0.6M of demising work."
+   }
+  }
+ },
+ "union-square": {
+  "summary": "A lease-up plan that refinances only if tenants take 4 months of free rent instead of 10.",
+  "evidence": [
+   {
+    "anchor": "Average for 10-year deals",
+    "page": 15,
+    "bbox": [
+     0.0882,
+     0.2727,
+     0.2481,
+     0.2834
+    ]
+   },
+   {
+    "anchor": "Our relationships let us beat the market",
+    "page": 3,
+    "bbox": [
+     0.5236,
+     0.3041,
+     0.8212,
+     0.3167
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "$80/SF TI",
+    "why": "Matches the comparable average."
+   },
+   {
+    "item": "7.50% exit cap",
+    "why": "In line with recent sales."
+   },
+   {
+    "item": "Below-market in-place rents",
+    "why": "$42 vs $45; modest and long-term."
+   }
+  ],
+  "docs": {
+   "pipeline": {
+    "ref": "1",
+    "title": "Tour and proposal log",
+    "content": "Three prospects toured. One requested 12 months free rent and $85/SF TI on a 10-year term; the others have not made proposals."
+   },
+   "lenders": {
+    "ref": "2",
+    "title": "Takeout lender indications",
+    "content": "Life companies quote 55% of value at a 10% debt yield for stabilized office."
+   },
+   "gp": {
+    "ref": "3",
+    "title": "Halden track record",
+    "content": "Two met plan within six months; one took 18 months longer than planned and needed an LP capital call."
+   },
+   "tenants": {
+    "ref": "4",
+    "title": "Lease abstracts",
+    "content": "The floor 6 tenant can terminate in 2029 with nine months' notice and a fee of six months' rent."
+   },
+   "capex": {
+    "ref": "5",
+    "title": "Property condition report",
+    "content": "No major capital needs over five years beyond routine; elevator controls upgraded 2019."
+   },
+   "keyman": {
+    "ref": "6",
+    "title": "Key person",
+    "content": "One managing director; the JV agreement has no key-person clause."
+   },
+   "market": {
+    "ref": "7",
+    "title": "Sublease survey",
+    "content": "About 9% of submarket inventory, up from 6% two years ago."
+   }
+  }
+ },
+ "meridian-portfolio": {
+  "summary": "An 18% discount to a June NAV that the market has already marked down.",
+  "evidence": [
+   {
+    "anchor": "Implied portfolio mark change",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3999,
+     0.1703,
+     0.4157
+    ]
+   },
+   {
+    "anchor": "Growth GPs typically mark to comparables",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4423,
+     0.2242,
+     0.4571
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Harrow right of first refusal",
+    "why": "Routine; rarely exercised."
+   },
+   {
+    "item": "Tallis fee on commitments",
+    "why": "Small in dollars."
+   },
+   {
+    "item": "Keel Logistics sale",
+    "why": "Progressing normally."
+   }
+  ],
+  "docs": {
+   "q3": {
+    "ref": "1",
+    "title": "30 September marks",
+    "content": "Not yet. Vantage expects a small increase; others have not indicated."
+   },
+   "nimbus": {
+    "ref": "2",
+    "title": "Nimbus Data summary",
+    "content": "Last priced round in 2024. The company is raising a new round; terms not disclosed."
+   },
+   "calls": {
+    "ref": "3",
+    "title": "Unfunded commitment schedule",
+    "content": "Mostly Tallis ($11M) and Corsair ($6M) follow-ons over three years."
+   },
+   "rofr": {
+    "ref": "4",
+    "title": "Transfer provisions",
+    "content": "All five require GP consent; Harrow has a right of first refusal."
+   },
+   "vantage": {
+    "ref": "5",
+    "title": "Keel Logistics sale",
+    "content": "LOI signed; purchase agreement in negotiation."
+   },
+   "fees": {
+    "ref": "6",
+    "title": "Fee terms",
+    "content": "Tallis charges 2% on commitments through 2027."
+   },
+   "pipeline": {
+    "ref": "7",
+    "title": "Expected exits",
+    "content": "Vantage (Keel Logistics) and a partial sale at Harrow."
+   }
+  }
+ },
+ "summit-continuation": {
+  "summary": "A 1.75x projection from a GP on both sides of the trade.",
+  "evidence": [
+   {
+    "anchor": "Elevator-service sales, 2028–2030",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1821,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "Lakeshore view of exit value",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.3999,
+     0.1613,
+     0.4157
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Summit's EBITDA growth",
+    "why": "Real: 7.6% a year, organic plus one add-on."
+   },
+   {
+    "item": "Deleveraging",
+    "why": "Net debt fell from $98M to $86.5M."
+   },
+   {
+    "item": "Fund III track record",
+    "why": "Strong, but irrelevant to the price of this asset."
+   }
+  ],
+  "docs": {
+   "process": {
+    "ref": "1",
+    "title": "Market check summary",
+    "content": "14 secondary buyers contacted; 3 indications; Ostrander was the only final bid."
+   },
+   "gpRoll": {
+    "ref": "2",
+    "title": "GP commitment",
+    "content": "Granite Peak will roll half of its Fund III carry from the transaction."
+   },
+   "addons": {
+    "ref": "3",
+    "title": "Add-on pipeline",
+    "content": "Two targets identified; one non-binding LOI, none signed."
+   },
+   "statusquo": {
+    "ref": "4",
+    "title": "Election options",
+    "content": "No status quo option is offered."
+   },
+   "debt": {
+    "ref": "5",
+    "title": "Continuation fund leverage",
+    "content": "May add up to $15M of debt to fund add-ons."
+   },
+   "fees": {
+    "ref": "6",
+    "title": "Fees",
+    "content": "A 0.5% transaction fee on the purchase price is paid to Granite Peak."
+   },
+   "lpac": {
+    "ref": "7",
+    "title": "LPAC counsel memo",
+    "content": "Conflicts are disclosed; counsel recommends the committee ask for a broader market check."
+   }
+  }
+ },
+ "signal-fleet": {
+  "summary": "Your draft costs the borrow at 0.5%; the desk quotes 8%.",
+  "evidence": [
+   {
+    "anchor": "Signal Fleet indicative borrow",
+    "page": 16,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1675,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "Hard to borrow",
+    "page": 16,
+    "bbox": [
+     0.6896,
+     0.3277,
+     0.751,
+     0.3434
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "CEO share sales",
+    "why": "Under a pre-arranged plan."
+   },
+   {
+    "item": "Falling deferred revenue",
+    "why": "Follows from recognizing bundle hardware upfront; consistent with the accounting change."
+   },
+   {
+    "item": "14% short interest",
+    "why": "Common for a high-growth name."
+   }
+  ],
+  "docs": {
+   "dealers": {
+    "ref": "1",
+    "title": "Dealer channel analysis",
+    "content": "About 46% of FY2025 revenue; top three dealers are 31%. Signal Fleet does not disclose sell-through; channel checks suggest 5–7 months of devices in dealer inventory."
+   },
+   "unbilled": {
+    "ref": "2",
+    "title": "Unbilled receivables schedule",
+    "content": "Billed over each contract's term, averaging 3.2 years."
+   },
+   "auditor": {
+    "ref": "3",
+    "title": "Auditor's report",
+    "content": "Yes: a critical audit matter on revenue recognition for dealer bundles."
+   },
+   "borrowDesk": {
+    "ref": "4",
+    "title": "Stock loan desk note",
+    "content": "Rate 8.0%, reset daily; 92% utilization; lenders can recall at any time."
+   },
+   "insiders": {
+    "ref": "5",
+    "title": "Insider transactions",
+    "content": "CEO sold $14M in Q4 2025 under a 10b5-1 plan; no purchases."
+   },
+   "churn": {
+    "ref": "6",
+    "title": "Activation data",
+    "content": "61% of dealer-shipped devices activated within 90 days, against 88% for direct sales."
+   },
+   "dealerFinance": {
+    "ref": "7",
+    "title": "Dealer financing",
+    "content": "A related-party finance company provides $12M of floor-plan financing to two dealers."
+   }
+  }
+ },
+ "redwood-merger": {
+  "summary": "The draft's break price is June's $38; today it's about $33.50.",
+  "evidence": [
+   {
+    "anchor": "Pet-food peer basket (5 names)",
+    "page": 15,
+    "bbox": [
+     0.0479,
+     0.2916,
+     0.1745,
+     0.3073
+    ]
+   },
+   {
+    "anchor": "If the deal broke, Redwood would trade",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4061,
+     0.2139,
+     0.421
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Calder share price down 4%",
+    "why": "Small; financing is committed."
+   },
+   {
+    "item": "Arbitrage ownership of 38%",
+    "why": "Normal after a deal announcement."
+   },
+   {
+    "item": "Shareholder approval",
+    "why": "Done; not a risk."
+   }
+  ],
+  "docs": {
+   "doj": {
+    "ref": "1",
+    "title": "Antitrust timeline",
+    "content": "No public signal. Calder expects to pull and refile its filing in late September, restarting the 30-day waiting period."
+   },
+   "overlap": {
+    "ref": "2",
+    "title": "Overlap analysis",
+    "content": "Overlap is concentrated in premium dry dog food. Calder has not offered divestitures."
+   },
+   "standalone": {
+    "ref": "3",
+    "title": "Redwood standalone results",
+    "content": "Q2 sales −3% and EBITDA −8% year on year."
+   },
+   "rtf": {
+    "ref": "4",
+    "title": "Merger agreement",
+    "content": "No reverse termination fee."
+   },
+   "holders": {
+    "ref": "5",
+    "title": "Shareholder register",
+    "content": "Merger arbitrage funds hold about 38% of the float."
+   },
+   "calder": {
+    "ref": "6",
+    "title": "Calder financing",
+    "content": "Cash plus a committed $4.5B bridge; pro forma leverage about 3.1x."
+   },
+   "precedent": {
+    "ref": "7",
+    "title": "Precedent antitrust outcomes",
+    "content": "See market page: one cleared, one cleared after a second request with divestitures, one blocked."
+   }
+  }
+ },
+ "beacon-analytics": {
+  "summary": "'110% net retention' counts new subsidiary contracts as expansion.",
+  "evidence": [
+   {
+    "anchor": "New subsidiaries of existing parent accounts",
+    "page": 13,
+    "bbox": [
+     0.0479,
+     0.436,
+     0.2277,
+     0.4518
+    ]
+   },
+   {
+    "anchor": "Subsidiary contracts are signed by different buyers",
+    "page": 13,
+    "bbox": [
+     0.064,
+     0.5506,
+     0.2574,
+     0.5654
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Secondary at a 15% discount",
+    "why": "Normal for common shares without a preference."
+   },
+   {
+    "item": "6% price increase",
+    "why": "Modest, in line with peers."
+   },
+   {
+    "item": "88% gross retention",
+    "why": "Disclosed and in line with mid-market software."
+   }
+  ],
+  "docs": {
+   "halvorsen": {
+    "ref": "1",
+    "title": "Halvorsen account plan",
+    "content": "Renewal in September 2026; procurement review under way. Halvorsen's new CFO has asked all vendors for '30% savings or consolidation'; Beacon offered 15% off for a three-year term and has had no response."
+   },
+   "cohorts": {
+    "ref": "2",
+    "title": "Cohort retention",
+    "content": "Two-year net retention excluding new subsidiary contracts: 96–102% by cohort."
+   },
+   "secondaryUse": {
+    "ref": "3",
+    "title": "Secondary sellers",
+    "content": "Founders sell $25M and stay with refreshed vesting; seed funds sell $15M."
+   },
+   "costs": {
+    "ref": "4",
+    "title": "Cost structure",
+    "content": "About 60% of costs are headcount; management says the 2026 plan is fixed."
+   },
+   "pipeline": {
+    "ref": "5",
+    "title": "Pipeline",
+    "content": "$4.2M of ARR in late-stage pipeline."
+   },
+   "pricing": {
+    "ref": "6",
+    "title": "Pricing history",
+    "content": "List prices rose 6% in 2025."
+   },
+   "audit": {
+    "ref": "7",
+    "title": "ARR to revenue reconciliation",
+    "content": "Yes: 2025 GAAP revenue of $34.6M reconciles to average ARR."
+   }
+  }
+ },
+ "sunfield-solar": {
+  "summary": "The developer sized the loan on P50; Northgate sizes on P90.",
+  "evidence": [
+   {
+    "anchor": "P90 (one-year)",
+    "page": 13,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1069,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "P90 (one-year)",
+    "page": 18,
+    "bbox": [
+     0.0417,
+     0.2634,
+     0.1084,
+     0.281
+    ]
+   },
+   {
+    "anchor": "1.30x on the one-year P90",
+    "page": 17,
+    "bbox": [
+     0.4146,
+     0.2916,
+     0.5181,
+     0.3073
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "5% contingency",
+    "why": "Normal for a fixed-price EPC."
+   },
+   {
+    "item": "Offtaker credit",
+    "why": "Strong cooperative."
+   },
+   {
+    "item": "Curtailment",
+    "why": "Low at this node."
+   }
+  ],
+  "docs": {
+   "grid": {
+    "ref": "1",
+    "title": "Interconnection correspondence",
+    "content": "The utility is 'targeting Q3 2027, subject to substation upgrade approvals'. No firm date or written commitment."
+   },
+   "ppaDelay": {
+    "ref": "2",
+    "title": "PPA, delay provisions",
+    "content": "No. The PPA ends 31 December 2045 regardless of start date."
+   },
+   "offtaker": {
+    "ref": "3",
+    "title": "Offtaker credit",
+    "content": "A member-owned cooperative with about 210,000 members; investment-grade equivalent credit."
+   },
+   "epc": {
+    "ref": "4",
+    "title": "EPC contract",
+    "content": "Yes, $40k a day, capped at 10% of the EPC price, but not for delays caused by the utility's interconnection."
+   },
+   "curtail": {
+    "ref": "5",
+    "title": "Curtailment study",
+    "content": "About 1.2% of generation a year historically."
+   },
+   "merchant": {
+    "ref": "6",
+    "title": "Merchant price study",
+    "content": "One adviser's base case; its range is $24–41/MWh."
+   },
+   "sponsor": {
+    "ref": "7",
+    "title": "Sponsor support",
+    "content": "A $10M equity contingency letter of credit at closing."
+   }
+  }
+ },
+ "baybridge-distribution": {
+  "summary": "The borrower's certificate shows $40M of availability; policy supports about $31.8M.",
+  "evidence": [
+   {
+    "anchor": "Concentration adjustment",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1532,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "No customer above 25% of eligible receivables",
+    "page": 16,
+    "bbox": [
+     0.4146,
+     0.4194,
+     0.6018,
+     0.4351
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Affiliate receivable",
+    "why": "Already excluded by the borrower's certificate."
+   },
+   {
+    "item": "Harbor Hotels",
+    "why": "Already excluded; on a payment plan."
+   },
+   {
+    "item": "Old bank exiting",
+    "why": "Sector decision, not credit-driven."
+   }
+  ],
+  "docs": {
+   "field": {
+    "ref": "1",
+    "title": "Field exam summary",
+    "content": "Dilution (credits and returns) of 3.1% of sales; disputes historically about 1% of invoices."
+   },
+   "coastal": {
+    "ref": "2",
+    "title": "Coastal Grocers file",
+    "content": "30-day terms; pays in about 38 days; few disputes in five years."
+   },
+   "harbor": {
+    "ref": "3",
+    "title": "Harbor Hotels collections",
+    "content": "Two hotels closed for renovation; Harbor Hotels is on a payment plan."
+   },
+   "landlord": {
+    "ref": "4",
+    "title": "Landlord waiver",
+    "content": "The landlord has declined until a lease renewal is agreed."
+   },
+   "perishable": {
+    "ref": "5",
+    "title": "Inventory turns",
+    "content": "Perishables about 9 days; dry goods about 35 days."
+   },
+   "affiliate": {
+    "ref": "6",
+    "title": "Affiliate transactions",
+    "content": "Baybridge pays $2.2M a year in truck leases; the affiliate owes Baybridge $2.5M for logistics services."
+   },
+   "oldBank": {
+    "ref": "7",
+    "title": "Bank relationship",
+    "content": "The bank is leaving food distribution lending; no defaults or waivers."
+   }
+  }
+ },
+ "ironwood-freight": {
+  "summary": "The banker's $480M value makes the second lien look like the fulcrum.",
+  "evidence": [
+   {
+    "anchor": "Trucking peers (public)",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.4194,
+     0.14,
+     0.4351
+    ]
+   },
+   {
+    "anchor": "At the peer midpoint",
+    "page": 14,
+    "bbox": [
+     0.064,
+     0.4978,
+     0.1426,
+     0.5126
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Liquidation value of $210M",
+    "why": "Reasonable for the fleet and terminals."
+   },
+   {
+    "item": "Unsecured trading at 3",
+    "why": "Correctly priced as out of the money."
+   },
+   {
+    "item": "Pension liability",
+    "why": "None."
+   }
+  ],
+  "docs": {
+   "dip": {
+    "ref": "1",
+    "title": "Liquidity forecast",
+    "content": "The 13-week forecast shows cash below the $8M minimum within about three months. The company is negotiating debtor-in-possession financing."
+   },
+   "savings": {
+    "ref": "2",
+    "title": "Savings plan",
+    "content": "Terminal closures ($2.0M), a fuel program ($1.5M) and overhead cuts ($1.5M). None has been carried out."
+   },
+   "liens": {
+    "ref": "3",
+    "title": "Lien review",
+    "content": "Counsel's preliminary review found both liens appear perfected; the creditors' committee is investigating."
+   },
+   "holders": {
+    "ref": "4",
+    "title": "First-lien holders",
+    "content": "Six funds hold about 70% and have formed an ad hoc group."
+   },
+   "fleet": {
+    "ref": "5",
+    "title": "Fleet appraisal",
+    "content": "Desktop appraisal: tractors at $38k average, down 18% in a year; trailers at $9k."
+   },
+   "rates": {
+    "ref": "6",
+    "title": "Rate outlook",
+    "content": "Broker forecasts are flat to slightly down for the next two quarters."
+   },
+   "pension": {
+    "ref": "7",
+    "title": "Pension liabilities",
+    "content": "No; the workforce is non-union."
+   }
+  }
+ },
+ "lakeside-auto": {
+  "summary": "The 5.4% expected loss comes from stimulus-era vintages.",
+  "evidence": [
+   {
+    "anchor": "The 2026-1 pool was underwritten to the same credit box",
+    "page": 13,
+    "bbox": [
+     0.3667,
+     0.5145,
+     0.5819,
+     0.5293
+    ]
+   },
+   {
+    "anchor": "2020–2021 loans benefited from stimulus",
+    "page": 13,
+    "bbox": [
+     0.064,
+     0.5145,
+     0.2189,
+     0.5293
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "2% servicing fee",
+    "why": "Market rate for subprime auto."
+   },
+   {
+    "item": "12% prepayment speed",
+    "why": "Typical."
+   },
+   {
+    "item": "Granular pool",
+    "why": "28,000 loans; no single-borrower risk."
+   }
+  ],
+  "docs": {
+   "box": {
+    "ref": "1",
+    "title": "Credit policy history",
+    "content": "In 2022 Lakeside lowered its minimum credit score to 540 and raised its maximum LTV to 130%. The 2026-1 pool uses the 2024 policy."
+   },
+   "extensions": {
+    "ref": "2",
+    "title": "Extensions and modifications",
+    "content": "8.2% of the 2024 vintage has been extended at least once."
+   },
+   "auction": {
+    "ref": "3",
+    "title": "Auction recoveries",
+    "content": "Recovery rates fell from 52% (2022) to 45% (2025) of the defaulted balance."
+   },
+   "servicer": {
+    "ref": "4",
+    "title": "Backup servicing",
+    "content": "A warm backup servicer is in place, with an estimated 60-day transfer."
+   },
+   "retention": {
+    "ref": "5",
+    "title": "Risk retention",
+    "content": "Lakeside will hold the 8% equity for at least five years."
+   },
+   "rating": {
+    "ref": "6",
+    "title": "Rating agency status",
+    "content": "The rating agency report has not yet been published."
+   },
+   "delinquency": {
+    "ref": "7",
+    "title": "Delinquency report",
+    "content": "6.1% at 15 months seasoned."
+   }
+  }
+ },
+ "cedar-fund-v": {
+  "summary": "The 2.6x leaves out the write-offs, and the $75M ask assumes even calls.",
+  "evidence": [
+   {
+    "anchor": "Tallis Software",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.3823,
+     0.107,
+     0.3981
+    ]
+   },
+   {
+    "anchor": "Pemberton Metals",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.5004,
+     0.1213,
+     0.5161
+    ]
+   },
+   {
+    "anchor": "covers the four realized deals that made money",
+    "page": 14,
+    "bbox": [
+     0.145,
+     0.733,
+     0.326,
+     0.7478
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Fee break at $50M",
+    "why": "Real saving; standard."
+   },
+   {
+    "item": "Fund IV DPI of 0.83x",
+    "why": "Normal for a nine-year-old fund in a slow exit market."
+   },
+   {
+    "item": "2% management fee",
+    "why": "Market standard."
+   }
+  ],
+  "docs": {
+   "writeoffs": {
+    "ref": "1",
+    "title": "Pitch book methodology",
+    "content": "The pitch book's 'realized' metric covers deals sold at a gain; write-offs and restructurings are excluded 'per placement agent convention'."
+   },
+   "team": {
+    "ref": "2",
+    "title": "Team history",
+    "content": "Two of the four left in 2022 to start their own firm."
+   },
+   "pace": {
+    "ref": "3",
+    "title": "Fund IV call history",
+    "content": "40% of commitments in year 1, 28% in year 2, 20% in year 3, 12% in year 4."
+   },
+   "pipeline": {
+    "ref": "4",
+    "title": "Fund V pipeline",
+    "content": "Three deals under LOI requiring about $310M of equity."
+   },
+   "marks": {
+    "ref": "5",
+    "title": "Valuation policy",
+    "content": "Quarterly by the GP using public comparables; no third-party valuation."
+   },
+   "loss": {
+    "ref": "6",
+    "title": "Loss ratio",
+    "content": "Two of ten deals lost money: $100M of $460M invested (22%)."
+   },
+   "references": {
+    "ref": "7",
+    "title": "LP references",
+    "content": "Three of 22 Fund IV LPs declined Fund V; contacts available on request."
+   }
+  }
+ },
+ "patchbay-debt": {
+  "summary": "The loan only works if the Series A is on time, and the burn plan is three times the trend.",
+  "evidence": [
+   {
+    "anchor": "Net burn has fallen about 1% a month",
+    "page": 15,
+    "bbox": [
+     0.064,
+     0.4061,
+     0.2075,
+     0.421
+    ]
+   },
+   {
+    "anchor": "Falling 3% a month",
+    "page": 14,
+    "bbox": [
+     0.4146,
+     0.3638,
+     0.4911,
+     0.3795
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Warrants struck at the seed price",
+    "why": "Standard for venture debt; dilution is small (about 0.17M shares)."
+   },
+   {
+    "item": "Customer churn",
+    "why": "Steady at about 2% a month; not the problem."
+   },
+   {
+    "item": "IP ownership",
+    "why": "Clean: assignments signed, patents in the company's name."
+   }
+  ],
+  "docs": {
+   "leads": {
+    "ref": "1",
+    "title": "Series A investor notes",
+    "content": "Three firms have taken first meetings. Each said it wants to see 'consistent growth over the next two quarters' before committing to a process. No term sheets and no partner meetings are scheduled."
+   },
+   "insiders": {
+    "ref": "2",
+    "title": "Northgate Seed reserve letter",
+    "content": "Northgate Seed confirms up to $1.0M of reserves could fund an insider bridge at closing if a lender requires it, as a convertible note converting into the Series A."
+   },
+   "hiring": {
+    "ref": "3",
+    "title": "Hiring plan to the Series A",
+    "content": "One account executive in month 3 (about $15k a month fully loaded). No engineering hires until after the Series A."
+   },
+   "churn": {
+    "ref": "4",
+    "title": "Customer churn report",
+    "content": "Monthly MRR churn has been 1.8–2.1% for twelve months. Logo churn is about 1.5% a month."
+   },
+   "ip": {
+    "ref": "5",
+    "title": "IP assignment and code ownership",
+    "content": "All employees and contractors have signed IP assignment agreements. Two provisional patents are filed in the company's name. No open-source licence conflicts were found."
+   },
+   "other": {
+    "ref": "6",
+    "title": "Other lenders contacted",
+    "content": "The founders spoke to two other venture lenders; one declined, one offered $1.0M with 12 months interest-only."
+   },
+   "board": {
+    "ref": "7",
+    "title": "Board consent",
+    "content": "The board (two founders, one Northgate partner) has approved pursuing a facility of up to $2.0M; final approval follows the term sheet."
+   }
+  }
+ },
+ "pier8-bridge": {
+  "summary": "A takeout sized to marks that won't happen for seven years.",
+  "evidence": [
+   {
+    "anchor": "B · Coastline Parts",
+    "page": 14,
+    "bbox": [
+     0.0479,
+     0.3277,
+     0.1206,
+     0.3434
+    ]
+   },
+   {
+    "anchor": "Of the perm lender's stabilized value",
+    "page": 17,
+    "bbox": [
+     0.6896,
+     0.2916,
+     0.8377,
+     0.3073
+    ]
+   }
+  ],
+  "redHerrings": [
+   {
+    "item": "Phase I",
+    "why": "Clean."
+   },
+   {
+    "item": "Completion guaranty",
+    "why": "Standard and helpful."
+   },
+   {
+    "item": "7.25% rate",
+    "why": "Within market range."
+   }
+  ],
+  "docs": {
+   "harbor": {
+    "ref": "1",
+    "title": "Harbor Freight status",
+    "content": "Harbor has not said. It has one five-year renewal option at 95% of market rent, with notice due by July 2026; its inland facility is under construction."
+   },
+   "appraisal": {
+    "ref": "2",
+    "title": "Appraisal",
+    "content": "Ordered by Kessler. Assumes all three buildings at $9.50/SF on stabilization and a 5.75% cap rate."
+   },
+   "broker": {
+    "ref": "3",
+    "title": "Leasing broker opinion",
+    "content": "Corbin Industrial: 9–12 months to re-lease if Harbor leaves; TI $4–6/SF; rent $9.00–9.50."
+   },
+   "sponsor": {
+    "ref": "4",
+    "title": "Sponsor financials",
+    "content": "$6.5M of cash and about $14M of net worth."
+   },
+   "env": {
+    "ref": "5",
+    "title": "Phase I environmental",
+    "content": "Phase I completed March 2026: no recognized environmental conditions; a fuel tank was removed in 2011."
+   },
+   "perm": {
+    "ref": "6",
+    "title": "Permanent lender view",
+    "content": "The life company provided an indicative quote only; it sizes on signed leases."
+   },
+   "guaranty": {
+    "ref": "7",
+    "title": "Guaranty",
+    "content": "Non-recourse with standard carve-outs; Kessler offers a completion guaranty for Building A TI."
+   }
+  }
+ }
+}

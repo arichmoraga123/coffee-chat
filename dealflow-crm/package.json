@@ -31,7 +31,7 @@
     "test-fit": "npx tsx scripts/test-fit.ts",
     "test-partial-json": "npx tsx scripts/test-partial-json.ts",
     "test-group-points": "npx tsx scripts/test-group-points.ts",
-    "test:lab": "npx tsx scripts/test-lab-engines.ts && npx tsx scripts/test-lab-rooms.ts && npx tsx scripts/validate-lab-cases.ts"
+    "test:lab": "npx tsx scripts/test-lab-engines.ts && npx tsx scripts/test-lab-rooms.ts && npx tsx scripts/test-lab-cip.ts && npx tsx scripts/validate-lab-cases.ts"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, MessageSquareText, Plus, Trash2 } from "lucide-react";
+import { BookOpen, FileText, MessageSquareText, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { CheckpointCard } from "./checkpoint-card";
 import { ExhibitTable, pinLabel, useLab } from "./shared";
 
 export function Brief() {
-  const { c, api } = useLab();
+  const { c, api, openDeck } = useLab();
   const s = api.state;
   const ro = api.readonly;
   return (
@@ -33,6 +33,17 @@ export function Brief() {
                 <span className="font-medium text-ink">Decision:</span> {c.seat.decision}
               </p>
             </div>
+          </div>
+        </Card>
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="min-w-0">
+              <p className="text-[14px] font-medium text-ink">Read the seller&apos;s deck</p>
+              <p className="text-[13px] text-ink-2">The pitch you&apos;ve been sent, in the seller&apos;s words. Somewhere in it, the deck contradicts its own story. Flag what you find{(s.deckFlags?.length ?? 0) ? ` (${s.deckFlags!.length} flagged so far)` : ""}.</p>
+            </div>
+            <Button size="sm" variant="primary" onClick={() => openDeck()}>
+              <BookOpen className="h-3.5 w-3.5" /> Open the deck
+            </Button>
           </div>
         </Card>
         {s.linkedFrom ? (
@@ -220,6 +231,14 @@ function AskManagement({ interview }: { interview: boolean }) {
                   <Badge tone={KIND_TONE[r.kind]}>{KIND_LABEL[r.kind]}</Badge>
                   <p className="text-ink">{r.response}</p>
                   {r.exhibit ? <p className="text-[12px] text-ink-3">New exhibit added to the deal room: {r.exhibit.title}</p> : null}
+                  {r.doc ? (
+                    <div className="rounded border border-border bg-surface p-2" data-testid="data-room-doc">
+                      <p className="text-[12px] font-medium text-ink">
+                        Data room {r.doc.ref}: {r.doc.title}
+                      </p>
+                      <p className="mt-1 text-[12px] text-ink-2">{r.doc.content}</p>
+                    </div>
+                  ) : null}
                 </div>
               ) : was ? (
                 <p className="mt-1 text-[12px] text-ink-3">Asked.</p>

@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCase } from "./cases";
 import { KEYS } from "./keys";
+import { cipDoc } from "./keys/cip";
 import { defaultState } from "./runtime";
 import { emptyGrading } from "./attempt-logic";
 import type { AttemptGrading, AttemptState, LabCase, Mode } from "./types";
@@ -150,6 +151,6 @@ export function unlockedFor(c: LabCase, a: AttemptRow) {
     if (show) out.worked[id] = k.kind === "text" ? k.sample : k.worked;
     if (!chk.correct && key.drills[id]) out.drills[id] = key.drills[id];
   }
-  for (const id of a.grading.diligence ?? []) if (key.diligence[id]) out.diligence[id] = key.diligence[id];
+  for (const id of a.grading.diligence ?? []) if (key.diligence[id]) out.diligence[id] = { ...key.diligence[id], doc: cipDoc(c.id, id) };
   return out;
 }

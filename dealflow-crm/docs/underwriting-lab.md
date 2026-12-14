@@ -90,6 +90,18 @@ Sync is polling every 3 seconds (no websockets, works on Vercel). Room access is
 
 Files: `src/lib/lab/rooms.ts` (pure rules and scoring), `src/lib/lab/rooms-server.ts`, `src/app/api/lab/rooms/*`, `src/app/lab/room/[id]`, `src/app/lab/join/[code]`, `src/components/lab/room/*`. Migration: `20261215120000_lab_rooms`.
 
+## Seller decks (CIM/CIP)
+
+Every case ships with the seller's pitch deck (17–20 pages, written in the seller's voice). The deck makes the case's misleading claim up front; the facts that contradict it sit in a footnote, KPI definition or appendix exhibit.
+
+- **Files.** `content/cip/<case id>.pdf` and `content/cip/<case id>.json` (page titles and the pressable elements, with boxes as page fractions). They're served only through `/api/lab/cip/[caseId]` and `/api/lab/cip/[caseId]/pdf`, behind sign-in and the Lab flag, and only for known case ids. `next.config.ts` traces `content/cip` into those routes.
+- **Answer data** lives in `src/lib/lab/keys/cip.json` (server-only, read through `keys/cip.ts`): where the deck tells on itself (page and box per anchor), red herrings, and the data-room document behind each diligence request. The layout JSON never carries it.
+- **Viewer** (`components/lab/runner/cip-deck.tsx`, pdf.js): opened from the brief or the "Seller deck" button in the header. Students press tiles, rows, footnotes and definitions, flag them, or draw a box to flag any passage (up to 15 flags, each at most 8% of the page). Contents entries jump pages.
+- **Data room.** Each index row maps to an existing diligence request. Requesting it from the deck or from "Ask management" is the same action (it counts toward interview mode's three questions) and releases the document text with the management reply.
+- **Debrief.** `scoreFlags` (pure, `lib/lab/cip.ts`) counts an evidence anchor as found when a flag on that page overlaps its box. It's shown as "x of y found" with the red herrings and an answer overlay on the deck. It's feedback only and doesn't change the 100-point score.
+- **Team rooms.** Flags are stored in `state.deckFlags` and merge as a set keyed by flag id.
+- **Re-importing** a new deck bundle: measure evidence boxes with pdfplumber (`page.search(anchor)`, write `{caseId: [{anchor, page, bbox}]}`), then run `npx tsx scripts/import-cip.ts <deck dir> <evidence-bbox.json>`.
+
 ## Tests
 
 - `scripts/test-lab-engines.ts`: 180 engine assertions.
@@ -98,4 +110,6 @@ Files: `src/lib/lab/rooms.ts` (pure rules and scoring), `src/lib/lab/rooms-serve
 - `tests/lab-cases.spec.ts`: one browser journey per case, from brief to debrief, plus the library filters.
 - `tests/lab-summit.spec.ts`: the detailed Summit lender journey.
 - `scripts/test-lab-rooms.ts`: team merge, room codes and counterparty scoring (hand-worked values).
+- `scripts/test-lab-cip.ts`: flag scoring, flag merge, and per-case deck integrity (files present, data-room rows map to requests, every evidence box reachable, no answer fields in layouts).
+- `tests/lab-cip.spec.ts`: deck auth, rendering, contents links, element and drawn flags, data-room request, reload.
 - `tests/lab-rooms.spec.ts`: two browser contexts, two students: team sync and chat, a human negotiation with a counter, head-to-head join. Needs the second seeded user (`peer@prospect.test`).

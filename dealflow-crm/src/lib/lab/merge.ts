@@ -2,7 +2,7 @@
  * Three-way merge for a shared team attempt. `base` is the state this client last synced from the server,
  * `mine` is this client's current state and `theirs` is the newer server state a teammate saved.
  * Per key, recursively: whoever changed a value since `base` wins; if both changed it, plain objects merge key by
- * key and anything else takes this client's value (the most recent edit). Arrays are values, except pins (a set),
+ * key and anything else takes this client's value (the most recent edit). Arrays are values, except pins and deck flags (sets),
  * which union both sides' additions and drop either side's removals.
  */
 type J = unknown;
@@ -21,17 +21,27 @@ export function same(a: J, b: J): boolean {
   return false;
 }
 
+/** Set members compare by value, or by `id` for objects (deck flags). */
+const ident = (x: J): J => (isObj(x) && typeof x.id === "string" ? `#${x.id}` : x);
+
 function mergeSet(base: J, mine: J, theirs: J): J {
-  const b = new Set(Array.isArray(base) ? base : []);
-  const m = Array.isArray(mine) ? mine : [];
-  const t = Array.isArray(theirs) ? theirs : [];
+  const b = new Set((Array.isArray(base) ? base : []).map(ident));
+  const m = (Array.isArray(mine) ? mine : []).map(ident);
+  const t = (Array.isArray(theirs) ? theirs : []).map(ident);
   const removed = new Set([...b].filter((x) => !m.includes(x) || !t.includes(x)));
+  const all = [...(Array.isArray(theirs) ? theirs : []), ...(Array.isArray(mine) ? mine : [])];
+  const seen = new Set<J>();
   const out: J[] = [];
-  for (const x of [...t, ...m]) if (!out.includes(x) && !(b.has(x) && removed.has(x))) out.push(x);
+  for (const x of all) {
+    const k = ident(x);
+    if (seen.has(k) || (b.has(k) && removed.has(k))) continue;
+    seen.add(k);
+    out.push(x);
+  }
   return out;
 }
 
-const SET_KEYS = new Set(["pins"]);
+const SET_KEYS = new Set(["pins", "deckFlags"]);
 
 export function mergeValue(base: J, mine: J, theirs: J, key = ""): J {
   if (same(mine, base)) return theirs;

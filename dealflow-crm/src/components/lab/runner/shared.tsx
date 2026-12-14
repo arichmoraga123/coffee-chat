@@ -9,7 +9,7 @@ import { fmt, fromDisplayInput, toDisplayInput, unitLabel } from "@/lib/lab/form
 import type { Exhibit, InputSpec, LabCase, Metric, Mode, Unit } from "@/lib/lab/types";
 import type { AttemptApi } from "./use-attempt";
 
-export type LabCtx = { c: LabCase; api: AttemptApi; mode: Mode; attemptId: string; openExhibit: (exhibitId: string, rowId?: string) => void; exhibits: Exhibit[] };
+export type LabCtx = { c: LabCase; api: AttemptApi; mode: Mode; attemptId: string; openExhibit: (exhibitId: string, rowId?: string) => void; exhibits: Exhibit[]; openDeck: (page?: number) => void };
 export const LabContext = createContext<LabCtx | null>(null);
 export function useLab() {
   const v = useContext(LabContext);
