@@ -134,7 +134,10 @@ export const infraEngine: EngineDef = {
     let pvDs = 0;
     for (let t = 1; t <= tenor; t++) pvDs += rows[t - 1].cfads / target / Math.pow(1 + rate, t);
     const gearingCap = get(i, "maxGearing", 0.8) * cost;
-    const debt = Math.min(pvDs, gearingCap, get(i, "debtRequest") > 0 ? get(i, "debtRequest") : Infinity);
+    // A signed loan amount (debtRequest) stays fixed when CFADS falls: service is sculpted to the new CFADS shape,
+    // scaled so it still repays the loan over the tenor, and DSCR drops below target. Without a request, debt is the capacity.
+    const capacity = Math.min(pvDs, gearingCap);
+    const debt = get(i, "debtRequest") > 0 ? Math.min(get(i, "debtRequest"), gearingCap) : capacity;
     const scale = pvDs > 0 ? debt / pvDs : 0;
     let bal = debt;
     let minDscr: number | null = null;
@@ -160,7 +163,8 @@ export const infraEngine: EngineDef = {
     const er = irr(eqFlows);
     const llcr = debt > 0 ? npvCfads / debt : null;
     const metrics = [
-      metric("debtSize", "Sculpted debt", "usd_m", "At financial close", debt, "min(PV of CFADS ÷ target DSCR over tenor, max gearing × cost)", `PV ${n(pvDs)} · gearing cap ${n(gearingCap)} → ${n(debt)}`, debt < pvDs - 1e-9 ? "Gearing (or the request) binds, not coverage." : "Coverage binds.", "Sizing on Year 1 CFADS × an annuity factor.", ["targetDscr", "rate"]),
+      metric("debtSize", "Loan amount", "usd_m", "At financial close", debt, "Requested amount (capped at max gearing × cost), or the capacity if none is set", `request ${n(get(i, "debtRequest"))} · capacity ${n(capacity)} → ${n(debt)}`, debt > pvDs + 1e-9 ? "Above coverage capacity: DSCR falls below target." : debt < pvDs - 1e-9 ? "Gearing (or the request) binds, not coverage." : "Coverage binds.", "Sizing on Year 1 CFADS × an annuity factor.", ["targetDscr", "rate"]),
+      metric("capacity", "Debt capacity at target DSCR", "usd_m", "At financial close", capacity, "min(PV of CFADS ÷ target DSCR over tenor, max gearing × cost)", `min(${n(pvDs)}, ${n(gearingCap)}) = ${n(capacity)}`, "The most the project can borrow and still meet the target in every year.", "Sizing on Year 1 CFADS × an annuity factor.", ["targetDscr", "rate", "tenor"]),
       metric("ds1", "Year 1 debt service", "usd_m", "Year 1", rows[0].ds, "CFADS ÷ target DSCR (scaled if gearing binds)", `${n(rows[0].cfads)} ÷ ${n(target)} = ${n(rows[0].ds)}`, "", "", ["targetDscr"]),
       metric("principal1", "Year 1 principal", "usd_m", "Year 1", rows[0].principal, "Debt service − interest", `${n(rows[0].ds)} − ${n(rows[0].interest)} = ${n(rows[0].principal)}`, "", "Sculpting interest instead of total service.", []),
       metric("minDscr", "Minimum DSCR", "x", "Over tenor", minDscr, "min CFADS ÷ debt service", `${mx(minDscr, 4)}`, "", "", []),

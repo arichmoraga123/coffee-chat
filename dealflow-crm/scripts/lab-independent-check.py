@@ -594,3 +594,23 @@ def beacon(pre=400, prim=20, sec=40, exp=0.12, churn=0.08, contr=0.04, shrink=0,
 
 print("beacon base", beacon(), "\nbeacon mgmt irr", beacon(exp=0.22)["irr"], "downside moic", beacon(churn=0.12, mult=5)["moic"])
 print("beacon event", beacon(shrink=4), "\nbeacon 300 30/30 event", beacon(pre=300, prim=30, sec=30, shrink=4))
+
+# ---------- Sunfield Solar (sculpted project debt; signed loan scales the sculpted service) ----------
+def sunfield(loan=164.0, cf=0.225, delay=0, merchant=32.0, tenor=18, target=1.3, rate=0.065):
+    ppa = 18 - delay / 12
+    cfads = []
+    for t in range(1, 31):
+        gen = 200 * 8.76 * cf * (1 - 0.005) ** (t - 1)
+        share = max(0, min(1, ppa - (t - 1)))
+        price = share * 65 + (1 - share) * merchant
+        cfads.append(gen * price / 1000 - 5 * 1.025 ** (t - 1))
+    pv = sum(cfads[t - 1] / target / (1 + rate) ** t for t in range(1, tenor + 1))
+    cost = 205 * (1 + 0.002 * delay)
+    capacity = min(pv, 0.8 * cost)
+    debt = min(loan, 0.8 * cost) if loan else capacity
+    scale = debt / pv
+    min_dscr = min(cfads[t - 1] / (cfads[t - 1] / target * scale) for t in range(1, tenor + 1))
+    return dict(capacity=capacity, debt=debt, min_dscr=min_dscr, ppa=ppa)
+
+print("sunfield p90", sunfield(), "\nsunfield p50", sunfield(cf=0.245), "\nsunfield downside", sunfield(cf=0.205, merchant=25)["min_dscr"])
+print("sunfield event 164", sunfield(delay=24), "\nsunfield event 150.875", sunfield(loan=150.875, delay=24)["min_dscr"], "max loan after delay", 1.3 * sunfield(delay=24)["capacity"] / 1.2)
