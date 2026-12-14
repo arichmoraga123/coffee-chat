@@ -635,3 +635,17 @@ def bb(cap=0.25, adv=0.85, inva=0.5, invcap=8, res=1.5, commit=40, drawn=26, exc
 P = dict(cap=0.25, adv=0.9, inva=0.6, invcap=0, res=0.5, drawn=37)
 print("baybridge standard", bb(), "\nbaybridge borrower", bb(**P)["rem"], "no cap", bb(**{**P, "cap": 1})["rem"], "downside", bb(**P, hair=0.4)["rem"])
 print("baybridge event borrower", bb(**P, excl=9)["rem"], "standard $26M", bb(excl=9)["rem"])
+
+# ---------- Ironwood Freight (absolute priority waterfall, priming new money) ----------
+def iw(ev=330.0, liq=210.0, admin=20.0, nm=0.0, nm_val=0.5, target="tl1", price=0.72, years=1):
+    classes = ([("dip", nm)] if nm else []) + [("abl", 40.0), ("tl1", 300.0), ("notes2", 150.0), ("unsec", 200.0)]
+    def run(v):
+        left, out = max(0.0, v - admin), {}
+        for k, c in classes:
+            p = min(left, c); out[k] = p / c; left -= p
+        return out
+    r, l = run(ev + nm * nm_val), run(liq)
+    return dict(rec=r[target], liq=l[target], moic=r[target] / price, irr=(r[target] / price) ** (1 / years) - 1, liq_moic=l[target] / price)
+
+print("ironwood tl1 $330M", iw(), "\nironwood notes2 $480M", iw(ev=480, target="notes2", price=0.18))
+print("ironwood downside tl1 moic", iw(ev=270)["moic"], "\nironwood after priming", iw(nm=40, nm_val=0.5), "\nnotes2 after priming", iw(nm=40, target="notes2", price=0.18)["rec"], "max price for 15%", iw(nm=40)["rec"] / 1.15)
