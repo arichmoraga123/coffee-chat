@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { fmt, unitLabel } from "@/lib/lab/format";
 import { authored, bridge, compute, effectiveInputs, findMetric, metricValue, runTests, SCENARIO_LABELS, sensitivity, snapshotInputs, solve, termKeys, type SolveResult } from "@/lib/lab/runtime";
 import type { AttemptState, EngineResult, Inputs, InputSpec, Metric, ScenarioId } from "@/lib/lab/types";
+import { ExcelSync } from "./excel-sync";
 import { FormulaDrawer, MetricTile, NumberField, STATUS_LABEL, STATUS_TONE, useLab } from "./shared";
 
 type Hist = { overrides: AttemptState["overrides"]; terms: Inputs };
@@ -160,7 +161,10 @@ export function Workspace({ lockedScenario, title }: { lockedScenario?: Scenario
           ) : null}
         </div>
       ) : null}
-      <p className="text-[13px] text-ink-2">{scen === "event" ? "The event scenario applies the notice's proposed changes on top of your Base view." : c.scenarioNotes[scen as keyof typeof c.scenarioNotes]}</p>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="min-w-0 flex-1 text-[13px] text-ink-2">{scen === "event" ? "The event scenario applies the notice's proposed changes on top of your Base view." : c.scenarioNotes[scen as keyof typeof c.scenarioNotes]}</p>
+        <ExcelSync />
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(280px,360px)_1fr]">
         <aside aria-label="Assumptions" className="order-2 space-y-3 rounded-[var(--radius-lg)] lg:order-1 border border-border bg-surface p-3 lg:max-h-[78vh] lg:overflow-y-auto">

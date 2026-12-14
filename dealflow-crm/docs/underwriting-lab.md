@@ -102,6 +102,14 @@ Every case ships with the seller's pitch deck (17–20 pages, written in the sel
 - **Team rooms.** Flags are stored in `state.deckFlags` and merge as a set keyed by flag id.
 - **Re-importing** a new deck bundle: measure evidence boxes with pdfplumber (`page.search(anchor)`, write `{caseId: [{anchor, page, bbox}]}`), then run `npx tsx scripts/import-cip.ts <deck dir> <evidence-bbox.json>`.
 
+## Excel model (download and re-upload)
+
+The Model step has **Download Excel** and **Upload Excel** buttons (`components/lab/runner/excel-sync.tsx`, route `/api/lab/attempts/[id]/workbook`, builder and parser in `lib/lab/workbook.ts`, exceljs).
+
+- **Workbook.** Sheets: Cover (with the formatting legend), Assumptions (terms once in Base and linked across; operating assumptions for Base, Downside, Upside and Custom; Seller case for reference), Adjustments (the bridge with Accept/Challenge dropdowns and live formulas), Summary (metrics and mandate tests by scenario), and one sheet per case with the schedule. Arial; blue = hard-coded input, green = link to another sheet, black = calculation, grey italic = reference; shaded cells are the editable assumptions, with range validation. A very hidden `_meta` sheet holds the template id, version, case, attempt and column map, and a hidden `key` column on Assumptions and Adjustments maps rows to inputs.
+- **Outputs** are values from the Lab engine at export. Excel recalculates the bridge and the links; the model itself recalculates when the file is uploaded.
+- **Upload.** The file is parsed on the server (5 MB max). Only typed numbers in input cells, the bridge decisions and notes, and the Custom link flag are read; formulas are never evaluated (a formula cell means "linked"). Out-of-range or non-numeric cells are skipped with a warning. Frozen terms are ignored, and a locked Downside is neither exported nor read. The server returns a patch and a list of changes; the student reviews it and applies it, and it then saves like any other edit (so team rooms merge it). Files from other cases, older templates or other workbooks are refused. Any copy of the same case's template can be uploaded, for example one a teammate edited on OneDrive.
+
 ## Tests
 
 - `scripts/test-lab-engines.ts`: 180 engine assertions.
@@ -111,5 +119,7 @@ Every case ships with the seller's pitch deck (17–20 pages, written in the sel
 - `tests/lab-summit.spec.ts`: the detailed Summit lender journey.
 - `scripts/test-lab-rooms.ts`: team merge, room codes and counterparty scoring (hand-worked values).
 - `scripts/test-lab-cip.ts`: flag scoring, flag merge, and per-case deck integrity (files present, data-room rows map to requests, every evidence box reachable, no answer fields in layouts).
+- `scripts/test-lab-workbook.ts`: every case exports and re-imports with no changes; user-style edits (Base input, term, bridge decision, Custom unlink, text, out of range, frozen terms, locked Downside, wrong case, foreign file).
+- `tests/lab-workbook.spec.ts`: download, edit with exceljs, upload, review the changes, apply, then re-download and check that the edits carried over.
 - `tests/lab-cip.spec.ts`: deck auth, rendering, contents links, element and drawn flags, data-room request, reload.
 - `tests/lab-rooms.spec.ts`: two browser contexts, two students: team sync and chat, a human negotiation with a counter, head-to-head join. Needs the second seeded user (`peer@prospect.test`).
