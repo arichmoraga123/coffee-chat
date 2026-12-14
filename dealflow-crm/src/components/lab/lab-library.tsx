@@ -40,18 +40,23 @@ const DIFF = { 1: "Intro", 2: "Core", 3: "Advanced" } as const;
 export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; progress: SkillProgress[]; recent: Recent[] }) {
   const router = useRouter();
   const [q, setQ] = useState("");
-  const [strategy, setStrategy] = useState<string>("all");
+  const [track, setTrack] = useState<string>("all");
+  const [specialty, setSpecialty] = useState<string>("all");
   const [difficulty, setDifficulty] = useState<string>("all");
   const [status, setStatus] = useState<string>("all");
-  const strategies = useMemo(() => [...new Set(cards.map((c) => c.strategy))], [cards]);
+  // Specialist cases sit under their nearest core track; the specialty filter narrows within a track.
+  const tracks = useMemo(() => [...new Set(cards.map((c) => c.track))], [cards]);
+  const specialties = useMemo(() => [...new Set(cards.filter((c) => c.strategy !== c.track && (track === "all" || c.track === track)).map((c) => c.strategy))], [cards, track]);
   const shown = cards.filter((c) => {
-    if (strategy !== "all" && c.strategy !== strategy) return false;
+    if (track !== "all" && c.track !== track) return false;
+    if (specialty === "core" && c.strategy !== c.track) return false;
+    if (specialty !== "all" && specialty !== "core" && c.strategy !== specialty) return false;
     if (difficulty !== "all" && String(c.difficulty) !== difficulty) return false;
     if (status === "new" && c.attempts > 0) return false;
     if (status === "progress" && !c.activeAttemptId) return false;
     if (status === "done" && c.best === null) return false;
     const t = q.trim().toLowerCase();
-    if (t && ![c.company, c.title, c.seat, c.industry, c.tagline, STRATEGY_LABELS[c.strategy], ...c.skills].join(" ").toLowerCase().includes(t)) return false;
+    if (t && ![c.company, c.title, c.seat, c.industry, c.tagline, STRATEGY_LABELS[c.strategy], STRATEGY_LABELS[c.track], ...c.skills].join(" ").toLowerCase().includes(t)) return false;
     return true;
   });
   const unseen = cards.filter((c) => c.attempts === 0);
@@ -111,9 +116,26 @@ export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; pro
               <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-ink-3" />
               <input aria-label="Search cases" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search company, skill or strategy" className="h-9 w-full rounded-[var(--radius)] border border-border-strong bg-surface pl-8 pr-2 text-sm" />
             </label>
-            <select aria-label="Strategy" value={strategy} onChange={(e) => setStrategy(e.target.value)} className="h-9 rounded-[var(--radius)] border border-border-strong bg-surface px-2 text-sm">
-              <option value="all">All strategies</option>
-              {strategies.map((s) => (
+            <select
+              aria-label="Track"
+              value={track}
+              onChange={(e) => {
+                setTrack(e.target.value);
+                setSpecialty("all");
+              }}
+              className="h-9 rounded-[var(--radius)] border border-border-strong bg-surface px-2 text-sm"
+            >
+              <option value="all">All tracks</option>
+              {tracks.map((s) => (
+                <option key={s} value={s}>
+                  {STRATEGY_LABELS[s]}
+                </option>
+              ))}
+            </select>
+            <select aria-label="Specialty" value={specialty} onChange={(e) => setSpecialty(e.target.value)} className="h-9 rounded-[var(--radius)] border border-border-strong bg-surface px-2 text-sm">
+              <option value="all">Core and specialty</option>
+              <option value="core">Core cases only</option>
+              {specialties.map((s) => (
                 <option key={s} value={s}>
                   {STRATEGY_LABELS[s]}
                 </option>
@@ -138,7 +160,8 @@ export function LabLibrary({ cards, progress, recent }: { cards: CaseCard[]; pro
                 <li key={c.id}>
                   <Link href={`/lab/${c.id}`} className="flex h-full flex-col gap-2 rounded-[var(--radius-lg)] border border-border bg-surface p-4 transition-colors hover:border-border-strong">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge tone="accent">{STRATEGY_LABELS[c.strategy]}</Badge>
+                      <Badge tone="accent">{STRATEGY_LABELS[c.track]}</Badge>
+                      {c.strategy !== c.track ? <Badge tone="info">Specialty · {STRATEGY_LABELS[c.strategy]}</Badge> : null}
                       <Badge tone="neutral">{c.seat}</Badge>
                       <Badge tone="neutral">{DIFF[c.difficulty]}</Badge>
                       {c.best !== null ? <Badge tone="success">Best {c.best.toFixed(0)}</Badge> : c.activeAttemptId ? <Badge tone="warn">In progress</Badge> : null}

@@ -144,6 +144,13 @@ Browser test for all of it: `tests/fit.spec.ts` and `tests/practice.spec.ts`.
 - Groups can be open or invite-only, with a join code / invite link (`/groups?join=CODE`).
 - Browser test: `tests/groups.spec.ts`. Migration: `20261106120000_group_competition`.
 
+### Round 5: Underwriting Lab (`/lab`), spec `Prospect_Underwriting_Lab_Prompt.md`
+- 26 playable cases across 14 strategies (18 core, 8 specialist under their nearest core track). Full guide: `docs/underwriting-lab.md`.
+- Behind `LAB_ENABLED` (admins always see it). Deterministic engines only: no AI calls, no paid APIs, no user code evaluated.
+- Answer keys and unrevealed events stay on the server (`src/lib/lab/keys`). Attempts are per user (`LabAttempt`).
+- Checks: `npm run test:lab` (also on prebuild), `python3 scripts/lab-independent-check.py`, `tests/lab-cases.spec.ts`, `tests/lab-summit.spec.ts`.
+- Known, not caused by the Lab: `tests/groups.spec.ts`, `tests/openings.spec.ts` and `tests/practice.spec.ts` also fail on `main` against a fresh database (test-order and state dependent). Fit content seeds lazily once per server process, so restart the dev server after resetting a local database.
+
 ### Schema
 The latest migration is `prisma/migrations/20261103120000_round2_outreach_notifications_workbooks/migration.sql`. It adds:
 - `ImportBatch`, `Notification`, `NotificationPref`, `OutboundMessage`, `ClubPostProgress`, `WorkbookProgress`
@@ -177,6 +184,11 @@ Round 4 adds one more: `prisma/migrations/20261105120000_fit_and_group_finder/mi
 1. Run `20261105120000_fit_and_group_finder/migration.sql` in Neon **before** deploying.
 2. Load question bank v2 into production: `npm run seed:questions` with the production `DATABASE_URL` (upserts only).
 3. Deploy.
+
+## Owner's to-do for round 5 (Underwriting Lab)
+1. Run `prisma/migrations/20261213120000_underwriting_lab/migration.sql` in Neon **before** deploying (idempotent; adds one table).
+2. Deploy. The Lab is admin-only until you set `LAB_ENABLED=true` in Vercel.
+3. Try a case as an admin, then set `LAB_ENABLED=true` to open it to students.
 
 ## Next up (not started)
 Nothing queued. Round 3 (Parts A, B, C) is built.

@@ -98,3 +98,20 @@ for (const c of CASES.filter((x) => x.id !== "summit-lender")) {
     expect(errors, "no uncaught page errors").toEqual([]);
   });
 }
+
+test("Library: track and specialty filters", async ({ page }) => {
+  await login(page);
+  await page.goto("/lab");
+  const cards = page.locator("ul.grid > li");
+  await expect(cards).toHaveCount(CASES.length);
+  await page.getByLabel("Track").selectOption("private_credit");
+  await expect(cards).toHaveCount(CASES.filter((c) => c.track === "private_credit").length);
+  await page.getByLabel("Specialty").selectOption("structured_credit");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Lakeside Auto Receivables Trust 2026-1");
+  await expect(cards.first()).toContainText("Specialty · Structured credit");
+  await page.getByLabel("Specialty").selectOption("core");
+  await expect(cards).toHaveCount(CASES.filter((c) => c.track === "private_credit" && c.strategy === "private_credit").length);
+  await page.getByLabel("Track").selectOption("all");
+  await expect(page.getByLabel("Specialty").locator("option")).toHaveCount(2 + new Set(CASES.filter((c) => c.strategy !== c.track).map((c) => c.strategy)).size);
+});
