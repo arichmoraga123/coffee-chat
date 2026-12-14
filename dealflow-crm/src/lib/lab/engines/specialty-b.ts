@@ -9,7 +9,7 @@ import { get, metric, textMetric } from "./common";
  * Annual pool projection. Defaults = CDR × opening performing balance; prepayments = CPR × (balance − defaults);
  * scheduled principal = straight-line over remaining term; recoveries arrive after the lag at (1 − severity).
  * Interest after servicing pays senior then mezzanine coupons. Excess spread goes to equity unless the senior
- * overcollateralization (collateral ÷ senior) is below the trigger, in which case it turbos senior principal.
+ * overcollateralization (collateral ÷ senior, after this period's principal collections) is below the trigger, in which case it turbos senior principal.
  * Principal is sequential. At the end, the collateral shortfall is written down bottom-up.
  */
 export const structuredEngine: EngineDef = {
@@ -50,7 +50,9 @@ export const structuredEngine: EngineDef = {
       seniorShort += sCoupon - sPaid;
       let left = Math.max(0, interest) - sPaid;
       const endB = B - d - prepay - sched;
-      const oc = S > 0 ? endB / S : Infinity;
+      // OC is tested after this period's principal collections have paid the senior down: collateral ÷ senior notes left.
+      const sAfter = S - Math.min(S, prepay + sched + recov);
+      const oc = sAfter > 1e-9 ? endB / sAfter : Infinity;
       const tripped = oc < get(i, "ocTrigger") - 1e-12;
       if (tripped && triggerYear === null) triggerYear = t;
       let mPaid = 0;
@@ -112,7 +114,7 @@ export const structuredEngine: EngineDef = {
       metric("seniorIrr", "Senior IRR (bought at par)", "pct", "Through final", sI.ok ? sI.rate : null, "IRR of senior cash flows", "", "", "", [], sI.ok ? undefined : sI.message),
       metric("mezzIrr", "Mezzanine IRR (bought at par)", "pct", "Through final", mI.ok ? mI.rate : null, "IRR of mezz cash flows", "", "", "", [], mI.ok ? undefined : mI.message),
       metric("equityIrr", "Equity IRR", "pct", "Through final", eI.ok ? eI.rate : null, "IRR of equity cash flows", "", "", "", [], eI.ok ? undefined : eI.message),
-      textMetric("trigger", "OC trigger first breached", "Annual", triggerYear ? `Year ${triggerYear}` : "Never", "First year collateral ÷ senior < trigger", "Breach redirects cash to the senior.", ""),
+      textMetric("trigger", "OC trigger first breached", "Annual", triggerYear ? `Year ${triggerYear}` : "Never", "First year collateral ÷ senior (after principal collections) < trigger", "Breach redirects cash to the senior.", ""),
     ];
     const col = (k: string) => rows.map((r) => (Number.isFinite(r[k]) ? r[k] : null));
     return {

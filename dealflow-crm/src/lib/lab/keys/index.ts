@@ -22,5 +22,6 @@ import { beaconAnalyticsKey } from "./beacon-analytics";
 import { sunfieldSolarKey } from "./sunfield-solar";
 import { baybridgeDistributionKey } from "./baybridge-distribution";
 import { ironwoodFreightKey } from "./ironwood-freight";
+import { lakesideAutoKey } from "./lakeside-auto";
 
-export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey, meadowDentalKey, atlasPackagingKey, cobaltHealthKey, loomworksKey, pier8LogisticsKey, unionSquareKey, meridianPortfolioKey, summitContinuationKey, signalFleetKey, redwoodMergerKey, beaconAnalyticsKey, sunfieldSolarKey, baybridgeDistributionKey, ironwoodFreightKey].map((k) => [k.caseId, k]));
+export const KEYS: Record<string, CaseKey> = Object.fromEntries([summitLenderKey, summitSponsorKey, patchbayKey, lindenCourtKey, cedarFundIVKey, northstarRetailKey, forgelineKey, harborpointKey, meadowDentalKey, atlasPackagingKey, cobaltHealthKey, loomworksKey, pier8LogisticsKey, unionSquareKey, meridianPortfolioKey, summitContinuationKey, signalFleetKey, redwoodMergerKey, beaconAnalyticsKey, sunfieldSolarKey, baybridgeDistributionKey, ironwoodFreightKey, lakesideAutoKey].map((k) => [k.caseId, k]));

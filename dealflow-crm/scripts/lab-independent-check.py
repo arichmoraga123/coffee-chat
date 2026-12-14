@@ -649,3 +649,31 @@ def iw(ev=330.0, liq=210.0, admin=20.0, nm=0.0, nm_val=0.5, target="tl1", price=
 
 print("ironwood tl1 $330M", iw(), "\nironwood notes2 $480M", iw(ev=480, target="notes2", price=0.18))
 print("ironwood downside tl1 moic", iw(ev=270)["moic"], "\nironwood after priming", iw(nm=40, nm_val=0.5), "\nnotes2 after priming", iw(nm=40, target="notes2", price=0.18)["rec"], "max price for 15%", iw(nm=40)["rec"] / 1.15)
+
+# ---------- Lakeside Auto (sequential ABS: excess spread covers losses, OC trigger after principal collections, bottom-up writedown) ----------
+def abs_deal(cdr=0.08, sev=0.55, s_pct=0.78, m_pct=0.14, trig=1.12, mc=0.085, pool=400.0, years=5, wac=0.14, serv=0.02, cpr=0.12, sc=0.055, lag=1):
+    B, S, M = pool, s_pct * pool, m_pct * pool
+    dflt, cum, m_short = [], 0.0, 0.0
+    for t in range(1, years + 1):
+        d = cdr * B; dflt.append(d)
+        pre = cpr * (B - d); sch = (B - d - pre) / (years - t + 1)
+        rec = (1 - sev) * dflt[t - 1 - lag] if t - 1 - lag >= 0 else 0.0
+        loss = sev * d; cum += loss
+        avail = max(0.0, wac * (B - d) - serv * B)
+        s_pay = min(avail, sc * S); avail -= s_pay
+        endB = B - d - pre - sch
+        s_after = S - min(S, pre + sch + rec)
+        tripped = s_after > 1e-9 and endB / s_after < trig - 1e-12
+        m_pay = 0.0 if tripped else min(avail, mc * M); avail -= m_pay; m_short += mc * M - m_pay
+        prin = pre + sch + rec; cover = min(avail, loss); prin += cover; avail -= cover
+        if tripped: prin += avail; avail = 0.0
+        x = min(S, prin); S -= x; prin -= x
+        x = min(M, prin); M -= x; prin -= x
+        B = endB
+    pending = sum((1 - sev) * d for d in dflt[max(0, years - lag):])
+    short = max(0.0, S + M - (B + pending))
+    m_loss = min(M, short)
+    return dict(cnl=cum / pool, mezz_loss=m_loss, mezz_short=m_short, senior_loss=short - m_loss)
+
+print("lakeside base", abs_deal(), "\nlakeside banker cnl", abs_deal(cdr=0.04)["cnl"], "downside cnl", abs_deal(cdr=0.12, sev=0.6)["cnl"])
+print("lakeside spike", abs_deal(cdr=0.14, sev=0.6), "\nlakeside spike 12%", abs_deal(cdr=0.14, sev=0.6, m_pct=0.12)["mezz_loss"], "12.5%", abs_deal(cdr=0.14, sev=0.6, m_pct=0.125)["mezz_loss"])
