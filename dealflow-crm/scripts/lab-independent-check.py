@@ -543,3 +543,15 @@ def summit_cv(price=0.9, haircut=0.8, delay=0, carry=0.15, fee=0.01, disc=0.12):
 print("summit cv 90% 1.40x", summit_cv(), "GP 1.75x", summit_cv(haircut=1.0)[0], "better terms", summit_cv(carry=0.1, fee=0.0075)[0])
 print("summit cv downside roll PV", summit_cv(haircut=0.7, delay=2)[1], "event 80%", summit_cv(price=0.8)[0])
 print("summit cv flip price", summit_cv()[1] / 21.6, "GP carry", 0.2 * (243 - 150), "implied", 1.75 ** 0.25 - 1)
+
+# ---------- Signal Fleet (short, borrow on notional for each scenario's months) ----------
+def sf(w=0.05, b=0.08, px=(33, 54, 78), p=(0.4, 0.35, 0.25), months=(9, 12, 6), entry=60.0, nav=500.0):
+    N = w * nav
+    pnl = [-N * (x / entry - 1) - b * N * m / 12 for x, m in zip(px, months)]
+    exp = sum(pi * v for pi, v in zip(p, pnl))
+    worst = min(pnl)
+    return exp / nav, -min(0, worst) / nav, 0.01 / (-worst / N)
+
+print("signal fleet 5% 8%", sf(), "5% 0.5%", sf(b=0.005))
+print("signal fleet 3%", sf(w=0.03), "2.75%", sf(w=0.0275), "downside", sf(px=(33, 54, 84), p=(0.25, 0.35, 0.4)))
+print("signal fleet DSO", 205 / 180 * 91, "carry", 25 * 0.08, "event pnl", -25 * (72 / 60 - 1), "min weight", 0.002 / 0.078)
