@@ -8,6 +8,7 @@ import { defaultState } from "./runtime";
 import { emptyGrading } from "./attempt-logic";
 import type { AttemptGrading, AttemptState, LabCase, Mode } from "./types";
 import { CALC_VERSION } from "./types";
+import { DEMO_LAB_CASES, DEMO_ROLE } from "@/lib/demo";
 
 /**
  * Feature flag. The Lab is visible to everyone only when LAB_ENABLED=1 (or "true"); otherwise only admins see it,
@@ -17,7 +18,14 @@ export async function labAccess(userId: string): Promise<boolean> {
   const flag = (process.env.LAB_ENABLED ?? "").toLowerCase();
   if (flag === "1" || flag === "true") return true;
   const u = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
-  return u?.role === "ADMIN";
+  return u?.role === "ADMIN" || u?.role === DEMO_ROLE;
+}
+
+/** Demo accounts only get the sample cases. */
+async function demoBlocksCase(userId: string, caseId: string): Promise<boolean> {
+  if (DEMO_LAB_CASES.has(caseId)) return false;
+  const u = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+  return u?.role === DEMO_ROLE;
 }
 
 export type AttemptRow = {
@@ -53,6 +61,7 @@ const json = (v: unknown) => v as Prisma.InputJsonValue;
 export async function createAttempt(userId: string, opts: { caseId: string; mode: Mode; timeLimitMin?: number | null; fromAttemptId?: string; clone?: boolean; fresh?: boolean }) {
   const c = getCase(opts.caseId);
   if (!c || !KEYS[c.id]) return { error: "Unknown case", status: 404 as const };
+  if (await demoBlocksCase(userId, c.id)) return { error: "This case is in the full version.", status: 403 as const };
   // Idempotent start: reuse the active graded attempt for this case and mode unless a fresh one is requested.
   if (!opts.fresh && !opts.fromAttemptId && opts.mode !== "sandbox") {
     const existing = await prisma.labAttempt.findFirst({ where: { userId, caseId: c.id, status: "active", mode: opts.mode }, orderBy: { updatedAt: "desc" }, select: { id: true } });

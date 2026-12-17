@@ -78,6 +78,10 @@ function LoginForm() {
           <Link className="text-ink underline-offset-4 hover:underline" href="/signup">
             Create an account
           </Link>
+          {" · "}
+          <Link className="text-ink underline-offset-4 hover:underline" href="/demo">
+            Try the demo
+          </Link>
         </p>
       </Card>
     </div>

@@ -6,16 +6,18 @@ import { appUrl, esc, flushOutbound } from "@/lib/outbound";
 import { remindStaleMentorQuestions } from "@/lib/mentor-alerts";
 import { daysUntil } from "@/lib/openings";
 import { finalizeDueDuels } from "@/lib/group-competition";
+import { DEMO_ROLE } from "@/lib/demo";
+import { purgeExpiredDemos } from "@/lib/demo-server";
 
 /** K.5 daily job: follow-up digests, stale mentor questions, today's event reminders, Trash purge, queued texts. */
 export async function runDaily(now = new Date()) {
-  const out = { users: 0, digests: 0, mentorReminders: 0, eventReminders: 0, openingReminders: 0, purged: 0, sent: 0 };
+  const out = { demosPurged: await purgeExpiredDemos(now).catch(() => 0), users: 0, digests: 0, mentorReminders: 0, eventReminders: 0, openingReminders: 0, purged: 0, sent: 0 };
   const todayYmd = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
   const tomorrow = new Date(`${todayYmd}T00:00:00Z`);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
 
   // 1. Follow-up digests.
-  const users = await prisma.user.findMany({ where: { accountActive: true, contacts: { some: { deletedAt: null } } }, select: { id: true } });
+  const users = await prisma.user.findMany({ where: { accountActive: true, role: { not: DEMO_ROLE }, contacts: { some: { deletedAt: null } } }, select: { id: true } });
   for (const u of users) {
     out.users++;
     await syncFollowupTasks(u.id).catch((e) => console.error("sync failed", u.id, e));

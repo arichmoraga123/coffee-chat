@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { categoryOf } from "@/lib/notification-kinds";
+import { DEMO_EMAIL_DOMAIN } from "@/lib/demo";
 
 /** Email (Resend) and SMS (Twilio) delivery for queued OutboundMessage rows. Keys come from the environment only. */
 
@@ -38,6 +39,8 @@ ${opts.cta ? `<tr><td style="padding:12px 24px 24px"><a href="${esc(opts.cta.url
 async function sendEmail(to: string, subject: string, html: string, unsubscribeUrl?: string): Promise<string | null> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return "RESEND_API_KEY not set";
+  // Demo sandbox addresses aren't real mailboxes.
+  if (to.toLowerCase().endsWith(`@${DEMO_EMAIL_DOMAIN}`)) return "demo address";
   const from = process.env.EMAIL_FROM ?? process.env.RESEND_FROM ?? "Prospect <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

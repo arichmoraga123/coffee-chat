@@ -7,6 +7,7 @@ import type {
   BetaMessageStreamParams,
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { prisma } from "@/lib/prisma";
+import { DEMO_AI_MESSAGE, DEMO_ROLE } from "@/lib/demo";
 
 /**
  * Model + speed settings (override with env vars, no code change needed):
@@ -124,6 +125,11 @@ function buildParams(
  * or an optional feature unsupported), retries once with a plain standard-speed request.
  */
 async function openStream(content: Input, opts: AiCallOptions & { jsonSchema?: Record<string, unknown> }) {
+  // Backstop for the demo sandbox (the proxy already blocks these routes): demo accounts never spend AI credits.
+  if (opts.usageLog?.userId) {
+    const u = await prisma.user.findUnique({ where: { id: opts.usageLog.userId }, select: { role: true } });
+    if (u?.role === DEMO_ROLE) throw new Error(DEMO_AI_MESSAGE);
+  }
   const start = async (mode: { fast: boolean; fallbacks: boolean }) => {
     const stream = client().beta.messages.stream(buildParams(content, opts, mode));
     // Surface connection/HTTP errors before handing the stream back.

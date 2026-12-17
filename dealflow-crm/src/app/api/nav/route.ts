@@ -38,7 +38,7 @@ export async function GET() {
   return NextResponse.json({
     name: user?.name ?? "",
     role: user?.role ?? "USER",
-    clubMember: Boolean(membership),
+    clubMember: Boolean(membership) || user?.role === "DEMO",
     clubRole: membership?.role ?? null,
     dailyLeft,
     mentorOpen,
@@ -47,6 +47,6 @@ export async function GET() {
     tasksDue,
     notificationsUnread,
     sidebarCollapsed: user?.sidebarCollapsed ?? null,
-    lab: ["1", "true"].includes((process.env.LAB_ENABLED ?? "").toLowerCase()) || user?.role === "ADMIN",
+    lab: ["1", "true"].includes((process.env.LAB_ENABLED ?? "").toLowerCase()) || user?.role === "ADMIN" || user?.role === "DEMO",
   });
 }

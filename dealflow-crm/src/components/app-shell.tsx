@@ -53,16 +53,31 @@ function useMediaQuery(query: string) {
   );
 }
 
-const ROLE_LABEL: Record<string, string> = { ADMIN: "Admin", MENTOR: "Mentor", USER: "Member" };
+const ROLE_LABEL: Record<string, string> = { ADMIN: "Admin", MENTOR: "Mentor", USER: "Member", DEMO: "Demo" };
 
 function visibleGroups(counts: NavCounts | null, role: string): NavGroup[] {
   const lab = Boolean(counts?.lab) || role === "ADMIN";
-  return NAV_GROUPS.map((g) => (g.items.some((i) => i.audience === "lab") ? { ...g, items: g.items.filter((i) => i.audience !== "lab" || lab) } : g)).filter((g) => {
+  return NAV_GROUPS.map((g) => (g.items.some((i) => i.audience === "lab") ? { ...g, items: g.items.filter((i) => i.audience !== "lab" || lab) } : g))
+    .map((g) => (role === "DEMO" && g.audience === "club" ? { ...g, label: "Your club" } : g))
+    .filter((g) => {
     if (g.audience === "club") return Boolean(counts?.clubMember) || role === "ADMIN";
     if (g.audience === "admin") return role === "ADMIN";
     if (g.audience === "mentor") return role === "MENTOR";
     return true;
   });
+}
+
+function DemoBanner() {
+  return (
+    <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius)] border border-border bg-surface-2 px-3 py-2 text-sm print:hidden">
+      <span className="text-ink-2">
+        <span className="font-medium text-ink">You&apos;re in the demo.</span> Sample data, private to you, deleted after 48 hours.
+      </span>
+      <Link href="/demo/locked?f=club" className="font-medium text-accent hover:underline">
+        Bring Prospect to your club
+      </Link>
+    </div>
+  );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -78,7 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [tip, setTip] = useState<{ label: string; top: number; left: number } | null>(null);
 
   const isAuthPage = pathname === "/login" || pathname === "/signup";
-  const isPublicPage = pathname === "/" || pathname === "/pricing" || pathname.startsWith("/join");
+  const isPublicPage = pathname === "/" || pathname === "/pricing" || pathname.startsWith("/join") || pathname === "/demo";
   const bare = isAuthPage || isPublicPage;
   const role = counts?.role ?? session?.user?.role ?? "USER";
   const name = counts?.name || session?.user?.name || "";
@@ -315,7 +330,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {compact ? null : (
         <span className="min-w-0">
           <span className="block text-[15px] font-semibold leading-tight text-ink">Prospect</span>
-          <span className="block text-xs text-ink-3">PE@Broad · MSU</span>
+          <span className="block text-xs text-ink-3">{role === "DEMO" ? "Demo" : "PE@Broad · MSU"}</span>
         </span>
       )}
     </Link>
@@ -382,6 +397,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             routeCollapsed ? "max-w-none lg:px-6" : "max-w-[1200px] lg:px-10",
           )}
         >
+          {role === "DEMO" ? <DemoBanner /> : null}
           {children}
         </main>
       </div>
