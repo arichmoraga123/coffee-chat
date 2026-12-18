@@ -8,6 +8,7 @@ import { CareerTrackProvider } from "@/components/career-track-provider";
 import { PwaRegister } from "@/components/pwa-register";
 import { AppToaster } from "@/components/theme/app-toaster";
 import { THEME_INIT_SCRIPT } from "@/components/theme/theme";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -52,6 +53,7 @@ export default function RootLayout({
             <AppShell>{children}</AppShell>
           </CareerTrackProvider>
         </AuthSessionProvider>
+        <Analytics />
       </body>
     </html>
   );

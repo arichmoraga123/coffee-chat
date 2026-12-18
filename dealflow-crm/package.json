@@ -51,6 +51,7 @@
     "@radix-ui/react-slot": "^1.2.4",
     "@stripe/stripe-js": "^9.4.0",
     "@supabase/supabase-js": "^2.105.2",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.8.2",
     "bcryptjs": "^3.0.3",
     "canvas": "^3.2.3",
